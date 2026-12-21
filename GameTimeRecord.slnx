@@ -4,6 +4,7 @@
     <Project Path="src/GameTimeRecord.Core/GameTimeRecord.Core.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/GameTimeRecord.App.Tests/GameTimeRecord.App.Tests.csproj" />
     <Project Path="tests/GameTimeRecord.Tests/GameTimeRecord.Tests.csproj" />
   </Folder>
 </Solution>

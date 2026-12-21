@@ -21,12 +21,18 @@ GameTimeRecord 是一款面向 Windows 10 及更高版本的本地游戏时间�
 
 ## 开发
 
-需要 .NET 10 SDK `10.0.302` 或兼容的后续补丁版本。
+需要 .NET 10 SDK `10.0.400` 或兼容的后续补丁版本。
 
 ```powershell
 dotnet restore
 dotnet run --project src/GameTimeRecord.App
-dotnet test tests/GameTimeRecord.Tests/GameTimeRecord.Tests.csproj -c Release
+dotnet test GameTimeRecord.slnx -c Release
+```
+
+检查本机剪贴板写入（临时改写当前剪贴板文本，结束后恢复）：
+
+```powershell
+dotnet run --project src/GameTimeRecord.App -c Release -- --selftest clipboard
 ```
 
 构建 Windows x64 便携包：
@@ -41,6 +47,7 @@ dotnet test tests/GameTimeRecord.Tests/GameTimeRecord.Tests.csproj -c Release
 
 ## 项目结构
 
-- `src/GameTimeRecord.Core`：游玩会话规则和统计计算
-- `src/GameTimeRecord.App`：WPF 界面与 SQLite 存储
-- `tests/GameTimeRecord.Tests`：领域规则和真实 SQLite 入口测试
+- `src/GameTimeRecord.Core`：游玩会话规则、统计计算和 SQLite 存储
+- `src/GameTimeRecord.App`：Avalonia 界面、ViewModel 和剪贴板写入
+- `tests/GameTimeRecord.Tests`：领域规则与真实 SQLite 入口测试
+- `tests/GameTimeRecord.App.Tests`：ViewModel 与 SQLite 流程测试

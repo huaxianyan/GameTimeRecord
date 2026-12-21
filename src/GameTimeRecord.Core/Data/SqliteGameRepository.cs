@@ -2,7 +2,7 @@ using System.IO;
 using GameTimeRecord.Core;
 using Microsoft.Data.Sqlite;
 
-namespace GameTimeRecord.App.Data;
+namespace GameTimeRecord.Core.Data;
 
 public sealed class SqliteGameRepository(string databasePath)
 {

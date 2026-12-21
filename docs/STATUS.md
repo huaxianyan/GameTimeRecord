@@ -2,15 +2,16 @@
 
 ## 当前主线
 
-维护 Windows 本地游戏时间记录。当前仓库版本为 `0.2.1`，版本号以 `Directory.Build.props` 为准。最近业务修复是统计值复制闪退与按钮反馈。
+维护 Windows 本地游戏时间记录。当前仓库版本为 `0.3.0`，版本号以 `Directory.Build.props` 为准。App 层已从 WPF 迁移到 Avalonia 12，界面与剪贴板写入完成替换，业务规则和 SQLite 数据格式不变；下一步是发布 `v0.3.0`。
 
 ## 接手入口
 
 - [README](../README.md)：功能、开发命令和项目结构。
-- [v0.2.1 发布说明](release-notes/v0.2.1.md)：当前版本变更。
-- `src/GameTimeRecord.Core`：会话与时间统计规则。
-- `src/GameTimeRecord.App`：WPF 界面、SQLite 存储和剪贴板写入。
+- [v0.3.0 发布说明](release-notes/v0.3.0.md)：当前版本变更。
+- `src/GameTimeRecord.Core`：会话与时间统计规则、SQLite 存储。
+- `src/GameTimeRecord.App`：Avalonia 界面、ViewModel 和剪贴板写入。
 - `tests/GameTimeRecord.Tests`：领域规则与真实数据库入口测试。
+- `tests/GameTimeRecord.App.Tests`：ViewModel 与真实 SQLite 流程测试。
 - 本地工具链与操作约定见本地 `AGENTS.md`。
 
 ## STATUS-001：整理交接与已知边界
@@ -19,8 +20,32 @@
 - 仓库：`huaxianyan/GameTimeRecord`，分支 `main`，整理前基线 `2ccadbf`。
 - 业务规则：开始增加游玩次数，恢复不增加。暂停期间不计时，多个游戏可并行，每个游戏最多一个未结束会话。退出前先暂停或结束正在计时的游戏。
 - 历史故障：统计复制曾因剪贴板占用而闪退。基线已集中处理写入与失败反馈，四项统计共用同一写入入口。
-- 历史验证：旧记录描述过剪贴板占用实验与用户反馈。最初导致持续占用的现场条件仍未复现，不能把兜底修复记为根因已完全确认。
+- 历史验证：旧记录描述过剪贴板占用实验与用户反馈。最初导致持续占用的现场条件仍未复现。
 - 本轮完成：补交接文档与 README 入口，同步约定和私有归档。
 - 工具链阻塞：`global.json` 的 `latestPatch` 范围与当前共享 SDK 不匹配。先补齐机器级兼容 SDK，保留锁定文件，旧记录中的绕过做法不作为接手默认方案。
 - 验证边界：本轮未运行构建、测试或复制实验，未打开应用、修改真实数据库或发版。文档推送后的 CI 与线上 Release 均未查询。
 - 下一步：按实际问题选择会话规则、SQLite 或剪贴板入口验证。复制故障需保留诊断结果，成功反馈只表达是否写入成功。
+- 已被 STATUS-002 取代：SDK 锁定改为 `10.0.400`，App 迁移到 Avalonia 12，剪贴板旧入口移除。
+
+## STATUS-002：用 Avalonia 重写界面并替换剪贴板写入
+
+- 日期：2026-12-22。
+- 仓库：`huaxianyan/GameTimeRecord`，分支 `main`，基线 `12454d9`。
+- 目标：参考 TrophyShots 技术方案，用 Avalonia 12 + CommunityToolkit.Mvvm 重写 App 层，保持现有功能与旧数据库兼容，重做界面并解决统计复制问题。
+- 改动：
+  - `global.json` 锁定从 `10.0.302` 调整为 `10.0.400`，本机 `10.0.403` 满足 `latestPatch`；替代 STATUS-001 的 SDK 阻塞处理。
+  - `SqliteGameRepository` 从 App 移入 Core，库表结构与数据文件路径未改。
+  - App 层由 WPF 改为 Avalonia 12.1.1，重做主窗口、游戏编辑、事件时间、消息与确认对话框。
+  - 移除旧 `ClipboardWriter` 的 WPF OLE 预检与同步重试，改为后台线程 Win32 `CF_UNICODETEXT` 写入，间隔 40/120/280 ms 重试；失败提示保留系统错误与占用进程；新增 `--selftest clipboard` 自检入口。
+  - 新增 `tests/GameTimeRecord.App.Tests`；发布 CI 改为还原、格式化检查与测试整个 `GameTimeRecord.slnx`。
+- 验证：
+  - `dotnet build GameTimeRecord.slnx -c Release`：0 警告 0 错误。
+  - `dotnet test GameTimeRecord.slnx -c Release`：Core 4 项、App 2 项全部通过。
+  - `dotnet format GameTimeRecord.slnx --verify-no-changes --no-restore`：通过。
+  - 剪贴板自检连续 10 次全部成功并恢复原剪贴板文本；发布包内 exe 再跑 3 次成功。
+  - 发布脚本产出 `GameTimeRecord-win-x64.zip` 与单文件 exe，文件版本 `0.3.0.0`。
+  - 打开应用并截图核对主界面与新建游戏对话框渲染。用户要求后台测试后停止前台 UI 自动化，后续交互流程由 ViewModel 集成测试覆盖。
+- 数据边界：界面检查使用 `work/data` 临时数据库，未读取或改动用户真实数据库。旧库兼容依据为 SQLite 建表与读写代码未改动（仅命名空间调整），未对真实旧库执行迁移测试。
+- 旧结论作废：STATUS-001 与 0.2.x 记录的「冷启动首次复制必失败源于系统级占用」被用户否定（其他程序复制正常），本轮未复现该结论；新写入入口不依赖该归因。
+- 未完成：未创建发布标签与 GitHub Release；未在真机上人工点击验证四项统计复制按钮；未对真实旧数据库文件做兼容实测。
+- 下一步：发版前人工走一遍复制按钮与修改事件时间，推 `v0.3.0` 标签触发发布流程。

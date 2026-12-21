@@ -23,6 +23,9 @@ coverage/
 *.snupkg
 publish/
 
+# Local scratch container
+work/
+
 # Logs and local data
 *.log
 .local/

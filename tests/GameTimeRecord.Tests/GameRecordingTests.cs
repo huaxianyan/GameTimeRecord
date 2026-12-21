@@ -1,5 +1,5 @@
 using System.IO;
-using GameTimeRecord.App.Data;
+using GameTimeRecord.Core.Data;
 using GameTimeRecord.Core;
 
 namespace GameTimeRecord.Tests;

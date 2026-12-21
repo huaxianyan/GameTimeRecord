@@ -1,10 +1,23 @@
 using System.Collections.ObjectModel;
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
-using GameTimeRecord.App.Data;
 using GameTimeRecord.Core;
+using GameTimeRecord.Core.Data;
 
 namespace GameTimeRecord.App.ViewModels;
+
+public sealed class GameListItem(Game game)
+{
+    public Game Game { get; } = game;
+
+    public string Name => Game.Name;
+
+    public string MetaText { get; } = string.Join(
+        " · ",
+        new[] { game.Alias, game.Platform }.Where(text => !string.IsNullOrWhiteSpace(text)));
+
+    public bool HasMeta => MetaText.Length > 0;
+}
 
 public sealed class MainViewModel(SqliteGameRepository repository) : ObservableObject
 {
@@ -18,7 +31,7 @@ public sealed class MainViewModel(SqliteGameRepository repository) : ObservableO
     private bool _isPlaying;
     private bool _isPaused;
 
-    public ObservableCollection<Game> Games { get; } = [];
+    public ObservableCollection<GameListItem> Games { get; } = [];
 
     public ObservableCollection<PlaySessionGroupViewModel> PlaySessionGroups { get; } = [];
 
@@ -27,14 +40,32 @@ public sealed class MainViewModel(SqliteGameRepository repository) : ObservableO
         get => _selectedGame;
         private set
         {
-            if (SetProperty(ref _selectedGame, value))
+            if (!SetProperty(ref _selectedGame, value))
             {
-                OnPropertyChanged(nameof(HasSelectedGame));
+                return;
             }
+
+            OnPropertyChanged(nameof(HasSelectedGame));
+            OnPropertyChanged(nameof(SelectedGameName));
+            OnPropertyChanged(nameof(SelectedGameMeta));
+            OnPropertyChanged(nameof(HasSelectedGameMeta));
+            OnPropertyChanged(nameof(CanStart));
         }
     }
 
     public bool HasSelectedGame => SelectedGame is not null;
+
+    public string SelectedGameName => SelectedGame?.Name ?? "请选择或新建游戏";
+
+    public string SelectedGameMeta => string.Join(
+        " · ",
+        new[] { SelectedGame?.Alias, SelectedGame?.Platform }.Where(text => !string.IsNullOrWhiteSpace(text)));
+
+    public bool HasSelectedGameMeta => SelectedGameMeta.Length > 0;
+
+    public string GameCountText => $"{Games.Count} 个";
+
+    public bool HasNoSessions => PlaySessionGroups.Count == 0;
 
     public string TotalSeconds
     {
@@ -111,9 +142,10 @@ public sealed class MainViewModel(SqliteGameRepository repository) : ObservableO
         Games.Clear();
         foreach (var game in games)
         {
-            Games.Add(game);
+            Games.Add(new GameListItem(game));
         }
 
+        OnPropertyChanged(nameof(GameCountText));
         var selected = games.FirstOrDefault(game => game.Id == selectedGameId)
             ?? games.FirstOrDefault();
         await SelectGameAsync(selected);
@@ -217,7 +249,7 @@ public sealed class MainViewModel(SqliteGameRepository repository) : ObservableO
         var playingGames = new List<string>();
         foreach (var game in Games)
         {
-            var sessions = await repository.GetSessionsAsync(game.Id);
+            var sessions = await repository.GetSessionsAsync(game.Game.Id);
             if (sessions.Any(session =>
                     PlaySessionRules.GetStatus(session.Events) == PlaySessionStatus.Playing))
             {
@@ -256,12 +288,14 @@ public sealed class MainViewModel(SqliteGameRepository repository) : ObservableO
             PlaySessionGroups.Add(new PlaySessionGroupViewModel(
                 session,
                 sessionIndex + 1,
-                GetStatusName(sessionStatus),
+                sessionStatus,
                 FormatTimestamp(session.Events[0].TimestampUtcSeconds),
                 eventRows,
                 isExpanded: sessionIndex == _sessions.Count - 1,
                 UtcNowSeconds()));
         }
+
+        OnPropertyChanged(nameof(HasNoSessions));
 
         var unfinished = _sessions.LastOrDefault(session =>
             PlaySessionRules.GetStatus(session.Events) != PlaySessionStatus.Ended);
@@ -318,67 +352,4 @@ public sealed class MainViewModel(SqliteGameRepository repository) : ObservableO
         PlayEventType.End => "结束",
         _ => throw new InvalidOperationException("未知的游玩记录类型。"),
     };
-
-    private static string GetStatusName(PlaySessionStatus status) => status switch
-    {
-        PlaySessionStatus.Playing => "正在游玩",
-        PlaySessionStatus.Paused => "已暂停",
-        PlaySessionStatus.Ended => "已结束",
-        _ => throw new InvalidOperationException("未知的游玩状态。"),
-    };
 }
-
-public sealed class PlaySessionGroupViewModel : ObservableObject
-{
-    private readonly PlaySession _session;
-    private string _durationText;
-
-    public PlaySessionGroupViewModel(
-        PlaySession session,
-        int sessionNumber,
-        string status,
-        string startedAt,
-        IReadOnlyList<PlayEventRow> events,
-        bool isExpanded,
-        long nowUtcSeconds)
-    {
-        _session = session;
-        SessionNumber = sessionNumber;
-        Status = status;
-        StartedAt = startedAt;
-        Events = events;
-        IsExpanded = isExpanded;
-        _durationText = FormatDuration(nowUtcSeconds);
-    }
-
-    public int SessionNumber { get; }
-
-    public string Status { get; }
-
-    public string StartedAt { get; }
-
-    public IReadOnlyList<PlayEventRow> Events { get; }
-
-    public bool IsExpanded { get; }
-
-    public string DurationText
-    {
-        get => _durationText;
-        private set => SetProperty(ref _durationText, value);
-    }
-
-    public void RefreshDuration(long nowUtcSeconds)
-    {
-        DurationText = FormatDuration(nowUtcSeconds);
-    }
-
-    private string FormatDuration(long nowUtcSeconds) =>
-        PlaySessionRules.CalculateDurationSeconds(_session.Events, nowUtcSeconds)
-            .ToString(CultureInfo.InvariantCulture) + " 秒";
-}
-
-public sealed record PlayEventRow(
-    long EventId,
-    string Action,
-    string LocalTime,
-    bool IsLast);

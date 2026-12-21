@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "frames": {
+    "01-主界面/A.html": {
+      "x": 34,
+      "y": 148
+    },
+    "01-主界面/B.html": {
+      "status": "reject"
+    },
+    "01-主界面/C.html": {
+      "status": "reject"
+    },
+    "01-主界面/D.html": {
+      "status": "adopt"
+    }
+  }
+}

@@ -29,6 +29,7 @@ public partial class AppDialog : Window
     {
         InitializeComponent();
         Title = title;
+        TitleBar.Caption = title;
         TitleText.Text = title;
         MessageText.Text = message;
         PrimaryButton.Content = primaryButtonText;
@@ -74,9 +75,9 @@ public partial class AppDialog : Window
     {
         var (background, foreground, glyph) = kind switch
         {
-            AppDialogKind.Error => ("#33C4483F", "#D96A61", "!"),
-            AppDialogKind.Warning => ("#33D99A3A", "#C9862A", "!"),
-            _ => ("#335B8DEF", "#5B8DEF", "i"),
+            AppDialogKind.Error => ("#F0D8CF", "#9C3A26", "!"),
+            AppDialogKind.Warning => ("#F1E5CE", "#8A6118", "!"),
+            _ => ("#E4EBF1", "#3A567C", "i"),
         };
         IconBorder.Background = new SolidColorBrush(Color.Parse(background));
         IconText.Foreground = new SolidColorBrush(Color.Parse(foreground));

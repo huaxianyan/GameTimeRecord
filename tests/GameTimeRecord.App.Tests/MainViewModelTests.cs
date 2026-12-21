@@ -1,5 +1,6 @@
 using System.IO;
 using GameTimeRecord.App.ViewModels;
+using GameTimeRecord.Core;
 using GameTimeRecord.Core.Data;
 
 namespace GameTimeRecord.App.Tests;
@@ -14,7 +15,7 @@ public sealed class MainViewModelTests
             var gameId = await viewModel.AddGameAsync("Elden Ring", "Elden Ring 别名", "Steam", "测试记录");
             await viewModel.ReloadGamesAsync(gameId);
 
-            Assert.Equal("1 个", viewModel.GameCountText);
+            Assert.Equal("1 款", viewModel.GameCountText);
             Assert.Equal("Elden Ring", viewModel.SelectedGameName);
             Assert.Equal("Elden Ring 别名 · Steam", viewModel.SelectedGameMeta);
             Assert.True(viewModel.HasSelectedGame);
@@ -38,6 +39,10 @@ public sealed class MainViewModelTests
             Assert.True(group.IsPlayingStatus);
             Assert.True(group.IsExpanded);
             Assert.Equal("开始", Assert.Single(group.Events).Action);
+            Assert.True(Assert.Single(group.Events).IsStart);
+            Assert.Equal("共 1 次", viewModel.SessionCountText);
+            Assert.True(Assert.Single(viewModel.Games).IsCurrent);
+            Assert.True(Assert.Single(viewModel.Games).ShowPlayingDot);
 
             Assert.Contains("Elden Ring", await viewModel.GetPlayingGameNamesAsync());
 
@@ -66,6 +71,9 @@ public sealed class MainViewModelTests
             Assert.Equal("1", viewModel.PlayCount);
             Assert.NotEqual("暂无记录", viewModel.FirstPlayedAt);
             Assert.NotEqual("暂无记录", viewModel.LastPlayedAt);
+            Assert.Matches(@"^\d{4}-\d{2}-\d{2}$", viewModel.FirstPlayedDate);
+            Assert.Matches(@"^\d{2}:\d{2}:\d{2}$", viewModel.FirstPlayedTime);
+            Assert.Equal("共 1 段游玩记录", viewModel.PlayCountSummary);
             Assert.True(viewModel.CanCopyFirstPlayedAt);
             Assert.True(viewModel.CanCopyLastPlayedAt);
             group = Assert.Single(viewModel.PlaySessionGroups);
@@ -89,10 +97,15 @@ public sealed class MainViewModelTests
             Assert.Empty(viewModel.Games);
             Assert.Null(viewModel.SelectedGame);
             Assert.Equal("请选择或新建游戏", viewModel.SelectedGameName);
-            Assert.Equal("0 个", viewModel.GameCountText);
+            Assert.Equal("0 款", viewModel.GameCountText);
             Assert.Equal("0", viewModel.PlayCount);
             Assert.Equal("0", viewModel.TotalSeconds);
+            Assert.Equal("约 0 秒", viewModel.TotalDurationText);
+            Assert.Equal("共 0 次", viewModel.SessionCountText);
+            Assert.Equal("共 0 段游玩记录", viewModel.PlayCountSummary);
             Assert.Equal("暂无记录", viewModel.FirstPlayedAt);
+            Assert.Equal("暂无记录", viewModel.FirstPlayedDate);
+            Assert.Equal(string.Empty, viewModel.FirstPlayedTime);
             Assert.False(viewModel.CanCopyFirstPlayedAt);
             Assert.True(viewModel.HasNoSessions);
         });
@@ -126,6 +139,53 @@ public sealed class MainViewModelTests
             await viewModel.EndAsync();
             Assert.Empty(await viewModel.GetPlayingGameNamesAsync());
         });
+    }
+
+    [Fact]
+    public async Task SessionGroupCollapsesAndFormatsDurations()
+    {
+        await WithScratchViewModelAsync(async viewModel =>
+        {
+            var gameId = await viewModel.AddGameAsync("测试游戏", "", "", "");
+            await viewModel.ReloadGamesAsync(gameId);
+            await viewModel.StartAsync();
+
+            var group = Assert.Single(viewModel.PlaySessionGroups);
+            Assert.True(group.IsExpanded);
+            Assert.False(group.IsCollapsed);
+            Assert.Equal(36, group.HeaderHeight);
+            Assert.Equal("0 秒", group.DurationText);
+
+            group.IsExpanded = false;
+            Assert.True(group.IsCollapsed);
+            Assert.Equal(45, group.HeaderHeight);
+        });
+    }
+
+    [Fact]
+    public void SessionSummaryFormatsExactDuration()
+    {
+        const long start = 1000;
+        const long duration = 5027;
+        var session = new PlaySession(
+            1,
+            1,
+            [
+                new PlayEvent(1, 1, PlayEventType.Start, start),
+                new PlayEvent(2, 1, PlayEventType.End, start + duration),
+            ]);
+        var group = new PlaySessionGroupViewModel(
+            session,
+            42,
+            PlaySessionStatus.Ended,
+            "2026-12-21 22:24:25",
+            [new PlayEventRow(1, "2026-12-21 22:24:25", "开始", false)],
+            true,
+            start + duration);
+
+        Assert.Equal("1 小时 23 分 47 秒", group.DurationText);
+        Assert.Equal("有效时长 1 小时 23 分 47 秒", group.DurationLabel);
+        Assert.Equal("2026-12-21 22:24:25 · 有效时长 1 小时 23 分 47 秒", group.Summary);
     }
 
     private static async Task WithScratchViewModelAsync(Func<MainViewModel, Task> test)

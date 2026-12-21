@@ -1,4 +1,3 @@
-using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using GameTimeRecord.Core;
 
@@ -8,6 +7,7 @@ public sealed class PlaySessionGroupViewModel : ObservableObject
 {
     private readonly PlaySession _session;
     private string _durationText;
+    private bool _isExpanded;
 
     public PlaySessionGroupViewModel(
         PlaySession session,
@@ -47,11 +47,30 @@ public sealed class PlaySessionGroupViewModel : ObservableObject
 
     public string StartedAt { get; }
 
-    public string Summary => $"{StartedAt}  ·  有效时长 {DurationText}";
+    public string Summary => $"{StartedAt} · 有效时长 {DurationText}";
+
+    public string DurationLabel => $"有效时长 {DurationText}";
 
     public IReadOnlyList<PlayEventRow> Events { get; }
 
-    public bool IsExpanded { get; }
+    public bool IsExpanded
+    {
+        get => _isExpanded;
+        set
+        {
+            if (!SetProperty(ref _isExpanded, value))
+            {
+                return;
+            }
+
+            OnPropertyChanged(nameof(IsCollapsed));
+            OnPropertyChanged(nameof(HeaderHeight));
+        }
+    }
+
+    public bool IsCollapsed => !IsExpanded;
+
+    public double HeaderHeight => IsExpanded ? 36 : 45;
 
     public string DurationText => _durationText;
 
@@ -66,11 +85,11 @@ public sealed class PlaySessionGroupViewModel : ObservableObject
         _durationText = next;
         OnPropertyChanged(nameof(DurationText));
         OnPropertyChanged(nameof(Summary));
+        OnPropertyChanged(nameof(DurationLabel));
     }
 
     private string FormatDuration(long nowUtcSeconds) =>
-        PlaySessionRules.CalculateDurationSeconds(_session.Events, nowUtcSeconds)
-            .ToString(CultureInfo.InvariantCulture) + " 秒";
+        DurationFormat.Exact(PlaySessionRules.CalculateDurationSeconds(_session.Events, nowUtcSeconds));
 }
 
 public sealed record PlayEventRow(
@@ -80,4 +99,12 @@ public sealed record PlayEventRow(
     bool IsLast)
 {
     public bool HasFollowing => !IsLast;
+
+    public bool IsStart => Action == "开始";
+
+    public bool IsPause => Action == "暂停";
+
+    public bool IsResume => Action == "恢复";
+
+    public bool IsEnd => Action == "结束";
 }

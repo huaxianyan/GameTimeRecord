@@ -1,5 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:GameTimeRecord.App.Controls"
         x:Class="GameTimeRecord.App.Views.GameEditDialog"
         Title="游戏信息"
         Width="460"
@@ -8,20 +9,37 @@
         CanMinimize="False"
         CanMaximize="False"
         ShowInTaskbar="False"
+        Background="#F3EEE4"
+        WindowDecorations="BorderOnly"
+        FontFamily="Microsoft YaHei UI"
         WindowStartupLocation="CenterOwner">
-  <Grid Margin="24" RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnDefinitions="72,*"
-        RowSpacing="10" ColumnSpacing="10">
-    <TextBlock Grid.Row="0" Grid.Column="0" Text="游戏名称" VerticalAlignment="Center" />
-    <TextBox Grid.Row="0" Grid.Column="1" x:Name="NameBox" />
-    <TextBlock Grid.Row="1" Grid.Column="0" Text="别名" VerticalAlignment="Center" />
-    <TextBox Grid.Row="1" Grid.Column="1" x:Name="AliasBox" />
-    <TextBlock Grid.Row="2" Grid.Column="0" Text="平台" VerticalAlignment="Center" />
-    <TextBox Grid.Row="2" Grid.Column="1" x:Name="PlatformBox" />
-    <TextBlock Grid.Row="3" Grid.Column="0" Text="备注" VerticalAlignment="Top" Margin="0,6,0,0" />
-    <TextBox Grid.Row="3" Grid.Column="1" x:Name="NotesBox" Height="84" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" />
-    <StackPanel Grid.Row="4" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,6,0,0">
-      <Button Width="84" HorizontalContentAlignment="Center" Content="取消" IsCancel="True" Click="Cancel_Click" />
-      <Button Width="84" HorizontalContentAlignment="Center" Classes="accent" Content="保存" Click="Save_Click" />
-    </StackPanel>
+  <Window.Styles>
+    <Style Selector="TextBlock.form-label">
+      <Setter Property="FontSize" Value="11.5" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#736859" />
+      <Setter Property="LetterSpacing" Value="0.5" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+  </Window.Styles>
+  <Grid RowDefinitions="36,Auto">
+    <controls:PaperTitleBar x:Name="TitleBar" Grid.Row="0" Caption="游戏信息" />
+    <Grid Grid.Row="1" Margin="24,22,24,22" RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnDefinitions="64,*"
+          RowSpacing="12" ColumnSpacing="12">
+      <TextBlock Grid.Row="0" Grid.Column="0" Classes="form-label" Text="游戏名称" />
+      <TextBox Grid.Row="0" Grid.Column="1" x:Name="NameBox" />
+      <TextBlock Grid.Row="1" Grid.Column="0" Classes="form-label" Text="别名" />
+      <TextBox Grid.Row="1" Grid.Column="1" x:Name="AliasBox" />
+      <TextBlock Grid.Row="2" Grid.Column="0" Classes="form-label" Text="平台" />
+      <TextBox Grid.Row="2" Grid.Column="1" x:Name="PlatformBox" />
+      <TextBlock Grid.Row="3" Grid.Column="0" Classes="form-label" Text="备注" VerticalAlignment="Top" Margin="0,8,0,0" />
+      <TextBox Grid.Row="3" Grid.Column="1" x:Name="NotesBox" Height="84" AcceptsReturn="True" TextWrapping="Wrap"
+               VerticalContentAlignment="Top" />
+      <StackPanel Grid.Row="4" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8"
+                  Margin="0,6,0,0">
+        <Button Classes="paper outline" Width="84" Content="取消" IsCancel="True" Click="Cancel_Click" />
+        <Button Classes="paper primary" Width="84" Content="保存" Click="Save_Click" />
+      </StackPanel>
+    </Grid>
   </Grid>
 </Window>

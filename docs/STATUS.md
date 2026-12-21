@@ -2,7 +2,7 @@
 
 ## 当前主线
 
-维护 Windows 本地游戏时间记录。当前仓库版本为 `0.3.0`，版本号以 `Directory.Build.props` 为准。App 层已从 WPF 迁移到 Avalonia 12，界面与剪贴板写入完成替换，业务规则和 SQLite 数据格式不变；下一步是发布 `v0.3.0`。
+维护 Windows 本地游戏时间记录。当前仓库版本为 `0.3.0`，版本号以 `Directory.Build.props` 为准。App 层已从 WPF 迁移到 Avalonia 12，界面与剪贴板写入完成替换，主界面已按原型评审采纳的 D 版暖纸编辑风落地，业务规则和 SQLite 数据格式不变；下一步是人工检查新界面并发布 `v0.3.0`。
 
 ## 接手入口
 
@@ -49,3 +49,21 @@
 - 旧结论作废：STATUS-001 与 0.2.x 记录的「冷启动首次复制必失败源于系统级占用」被用户否定（其他程序复制正常），本轮未复现该结论；新写入入口不依赖该归因。
 - 未完成：未创建发布标签与 GitHub Release；未在真机上人工点击验证四项统计复制按钮；未对真实旧数据库文件做兼容实测。
 - 下一步：发版前人工走一遍复制按钮与修改事件时间，推 `v0.3.0` 标签触发发布流程。
+
+## STATUS-003：按评审采纳的暖纸编辑风落地界面
+
+- 日期：2026-12-22。
+- 仓库：`huaxianyan/GameTimeRecord`，分支 `main`。
+- 设计流程：用 prototype-design 与 justskill-design 做了四版主界面原型（A 浅色原生、B 深色游戏库、C 荧光数据面板、D 暖纸编辑风），看板上 A、D 保留，B、C 弃用；补了 E 合并稿后用户反馈不如原稿，最终采纳 D。最终设计源为 `design/design.html`，评审副本保留在 `prototypes/01-主界面`。
+- 界面改动：
+  - 全局暖纸主题：底色 `#F3EEE4`、侧栏 `#EDE6D9`、朱红强调 `#9C3A26`、暖白表面 `#FAF6EE`；主窗口使用自绘标题栏 `PaperTitleBar`，Avalonia 12 通过 `WindowDecorations="BorderOnly"` 保留边框与缩放，未使用已移除的 `ExtendClientAreaChromeHints`。
+  - 主窗口：264 宽游戏目录栏（序号、当前标记、游玩/暂停圆点）、宋体标题与 Georgia 衬线大数字、整条四项统计带、账本式可折叠游玩记录与事件时间线；开始/暂停/恢复/结束按钮按层级区分，侧栏与对话框统一暖纸样式。
+  - ViewModel：补上近似时长、精确时长、首次/最后游玩日期时间拆行、游玩次数说明、游玩记录计数、会话折叠与选中状态；对应 `DurationFormat`。
+- 验证：
+  - `dotnet build GameTimeRecord.slnx -c Release`：0 警告 0 错误。
+  - `dotnet test GameTimeRecord.slnx -c Release --no-build`：Core 4 项、App 4 项全部通过（新增会话折叠与时长格式化测试）。
+  - `dotnet format GameTimeRecord.slnx --verify-no-changes --no-restore`：通过。
+  - 用 Avalonia.Headless + Skia 后台渲染核对主界面（未游玩、正在游玩、已暂停）与游戏编辑、事件时间、错误提示三个对话框，未激活桌面窗口、未发送键鼠输入；临时数据目录 `work/preview-data` 未触碰真实数据库。
+  - 发布脚本补上 Debug 验证包路径与保留 pdb：产出 `artifacts/win-x64-debug/GameTimeRecord.exe` 与 `artifacts/GameTimeRecord-win-x64-debug.zip`。
+- 未完成：未在真实桌面上人工操作自绘标题栏（拖动、最小化、最大化）与复制按钮；未创建 `v0.3.0` 标签或 GitHub Release。
+- 下一步：人工走一遍新界面的标题栏、复制按钮和修改事件时间，确认后推 `v0.3.0` 标签发布。

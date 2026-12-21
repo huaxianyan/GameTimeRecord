@@ -8,8 +8,9 @@ param(
 $ErrorActionPreference = "Stop"
 $repositoryRoot = Split-Path -Parent $PSScriptRoot
 $outputRoot = Join-Path $repositoryRoot "artifacts"
-$publishDirectory = Join-Path $outputRoot $Runtime
-$archivePath = Join-Path $outputRoot "GameTimeRecord-$Runtime.zip"
+$artifactName = if ($Configuration -eq "Debug") { "$Runtime-debug" } else { $Runtime }
+$publishDirectory = Join-Path $outputRoot $artifactName
+$archivePath = Join-Path $outputRoot "GameTimeRecord-$artifactName.zip"
 $project = Join-Path $repositoryRoot "src/GameTimeRecord.App/GameTimeRecord.App.csproj"
 
 if (Test-Path $publishDirectory) {
@@ -26,10 +27,15 @@ $publishArguments = @(
     "--self-contained", "true",
     "--output", $publishDirectory,
     "-p:PublishSingleFile=true",
-    "-p:IncludeNativeLibrariesForSelfExtract=true",
-    "-p:DebugType=None",
-    "-p:DebugSymbols=false"
+    "-p:IncludeNativeLibrariesForSelfExtract=true"
 )
+
+if ($Configuration -ne "Debug") {
+    $publishArguments += @(
+        "-p:DebugType=None",
+        "-p:DebugSymbols=false"
+    )
+}
 
 if (-not [string]::IsNullOrWhiteSpace($Version)) {
     $publishArguments += "-p:Version=$Version"
@@ -40,7 +46,10 @@ if ($LASTEXITCODE -ne 0) {
     throw "dotnet publish 失败，退出代码：$LASTEXITCODE"
 }
 
-Get-ChildItem $publishDirectory -Filter "*.pdb" -Recurse | Remove-Item -Force
+if ($Configuration -ne "Debug") {
+    Get-ChildItem $publishDirectory -Filter "*.pdb" -Recurse | Remove-Item -Force
+}
+
 Copy-Item (Join-Path $repositoryRoot "README.md") (Join-Path $publishDirectory "README.md")
 
 if (Test-Path $archivePath) {

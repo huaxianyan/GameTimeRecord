@@ -1,5 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:GameTimeRecord.App.Controls"
         x:Class="GameTimeRecord.App.Views.EventTimeDialog"
         Title="修改事件时间"
         Width="420"
@@ -8,13 +9,19 @@
         CanMinimize="False"
         CanMaximize="False"
         ShowInTaskbar="False"
+        Background="#F3EEE4"
+        WindowDecorations="BorderOnly"
+        FontFamily="Microsoft YaHei UI"
         WindowStartupLocation="CenterOwner">
-  <StackPanel Margin="24" Spacing="8">
-    <TextBlock Text="本地时间" FontSize="12" Opacity="0.65" />
-    <TextBox x:Name="TimeBox" FontFamily="Consolas, Microsoft YaHei UI" />
-    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,12,0,0">
-      <Button Width="84" HorizontalContentAlignment="Center" Content="取消" IsCancel="True" Click="Cancel_Click" />
-      <Button Width="84" HorizontalContentAlignment="Center" Classes="accent" Content="保存" Click="Save_Click" />
+  <Grid RowDefinitions="36,Auto">
+    <controls:PaperTitleBar Grid.Row="0" Caption="修改事件时间" />
+    <StackPanel Grid.Row="1" Margin="24,22,24,22" Spacing="8">
+      <TextBlock Text="本地时间" FontSize="11.5" FontWeight="SemiBold" Foreground="#736859" LetterSpacing="0.5" />
+      <TextBox x:Name="TimeBox" FontFamily="Consolas, Microsoft YaHei UI" />
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,12,0,0">
+        <Button Classes="paper outline" Width="84" Content="取消" IsCancel="True" Click="Cancel_Click" />
+        <Button Classes="paper primary" Width="84" Content="保存" Click="Save_Click" />
+      </StackPanel>
     </StackPanel>
-  </StackPanel>
+  </Grid>
 </Window>

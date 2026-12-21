@@ -1,8 +1,275 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="GameTimeRecord.App.App"
-             RequestedThemeVariant="Default">
+             RequestedThemeVariant="Light">
+  <Application.Resources>
+    <Color x:Key="SystemAccentColor">#9C3A26</Color>
+    <SolidColorBrush x:Key="TextControlBackground">#FAF6EE</SolidColorBrush>
+    <SolidColorBrush x:Key="TextControlBackgroundPointerOver">#FAF6EE</SolidColorBrush>
+    <SolidColorBrush x:Key="TextControlBackgroundFocused">#FBF8F2</SolidColorBrush>
+    <SolidColorBrush x:Key="TextControlBackgroundDisabled">#EBE4D8</SolidColorBrush>
+    <SolidColorBrush x:Key="TextControlBorderBrush">#D7CBB6</SolidColorBrush>
+    <SolidColorBrush x:Key="TextControlBorderBrushPointerOver">#CBBBA3</SolidColorBrush>
+    <SolidColorBrush x:Key="TextControlBorderBrushFocused">#9C3A26</SolidColorBrush>
+    <SolidColorBrush x:Key="TextControlBorderBrushDisabled">#DFD5C5</SolidColorBrush>
+    <SolidColorBrush x:Key="TextControlForeground">#241F18</SolidColorBrush>
+    <SolidColorBrush x:Key="TextControlForegroundPointerOver">#241F18</SolidColorBrush>
+    <SolidColorBrush x:Key="TextControlForegroundFocused">#241F18</SolidColorBrush>
+    <SolidColorBrush x:Key="TextControlForegroundDisabled">#8A7F70</SolidColorBrush>
+    <SolidColorBrush x:Key="TextControlPlaceholderForeground">#8A7D6D</SolidColorBrush>
+    <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver">#8A7D6D</SolidColorBrush>
+    <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused">#8A7D6D</SolidColorBrush>
+    <StreamGeometry x:Key="IconActivity">M1,12 L4.5,12 L7.5,4 L11.5,20 L14.5,12 L23,12</StreamGeometry>
+    <StreamGeometry x:Key="IconClipboardCheck">M8,4 L6,4 L4,6 L4,20 L6,22 L18,22 L20,20 L20,6 L18,4 L16,4 M9,2 L15,2 L15,6 L9,6 Z M9,14 L11,16 L15,12</StreamGeometry>
+    <StreamGeometry x:Key="IconChevronDown">M6,9 L12,15 L18,9</StreamGeometry>
+    <StreamGeometry x:Key="IconChevronRight">M9,6 L15,12 L9,18</StreamGeometry>
+    <StreamGeometry x:Key="IconMinimize">M2,6 L10,6</StreamGeometry>
+    <StreamGeometry x:Key="IconMaximize">M2.5,2.5 L9.5,2.5 L9.5,9.5 L2.5,9.5 Z</StreamGeometry>
+    <StreamGeometry x:Key="IconClose">M2.5,2.5 L9.5,9.5 M9.5,2.5 L2.5,9.5</StreamGeometry>
+  </Application.Resources>
   <Application.Styles>
     <FluentTheme />
+    <Style Selector="Window">
+      <Setter Property="Background" Value="#F3EEE4" />
+      <Setter Property="Foreground" Value="#2B251D" />
+      <Setter Property="FontFamily" Value="Microsoft YaHei UI" />
+      <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style Selector="TextBox">
+      <Setter Property="Background" Value="#FAF6EE" />
+      <Setter Property="BorderBrush" Value="#D7CBB6" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="Foreground" Value="#241F18" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="MinHeight" Value="34" />
+      <Setter Property="Padding" Value="9,6" />
+      <Setter Property="SelectionBrush" Value="#C9A595" />
+      <Setter Property="CaretBrush" Value="#241F18" />
+    </Style>
+    <Style Selector="ListBox">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="0" />
+    </Style>
+    <Style Selector="ListBoxItem">
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Margin" Value="0" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="VerticalContentAlignment" Value="Stretch" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="PART_GameItem"
+                  Background="{TemplateBinding Background}"
+                  Padding="{TemplateBinding Padding}">
+            <ContentPresenter Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              HorizontalContentAlignment="Stretch"
+                              VerticalContentAlignment="Stretch" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="ListBoxItem:pointerover /template/ Border#PART_GameItem">
+      <Setter Property="Background" Value="#0D3C352B" />
+    </Style>
+    <Style Selector="Button.paper">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="#DDD3C1" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Foreground" Value="#736859" />
+      <Setter Property="FontSize" Value="12.5" />
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="Height" Value="34" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="Padding" Value="14,0" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}"
+                  Padding="{TemplateBinding Padding}">
+            <ContentPresenter Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              Foreground="{TemplateBinding Foreground}"
+                              FontFamily="{TemplateBinding FontFamily}"
+                              FontSize="{TemplateBinding FontSize}"
+                              FontWeight="{TemplateBinding FontWeight}"
+                              LetterSpacing="{TemplateBinding LetterSpacing}"
+                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="Button.paper:pointerover">
+      <Setter Property="Background" Value="#EADFCD" />
+      <Setter Property="BorderBrush" Value="#CFC1AA" />
+    </Style>
+    <Style Selector="Button.paper:pressed">
+      <Setter Property="Background" Value="#E2D4BF" />
+      <Setter Property="BorderBrush" Value="#C4B39A" />
+    </Style>
+    <Style Selector="Button.paper:disabled">
+      <Setter Property="Opacity" Value="0.5" />
+    </Style>
+    <Style Selector="Button.paper:focus-visible">
+      <Setter Property="BorderBrush" Value="#9C3A26" />
+    </Style>
+    <Style Selector="Button.paper.primary">
+      <Setter Property="Background" Value="#9C3A26" />
+      <Setter Property="BorderBrush" Value="#9C3A26" />
+      <Setter Property="Foreground" Value="#FDF8EE" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Padding" Value="20,0" />
+    </Style>
+    <Style Selector="Button.paper.primary:pointerover">
+      <Setter Property="Background" Value="#873220" />
+      <Setter Property="BorderBrush" Value="#873220" />
+    </Style>
+    <Style Selector="Button.paper.primary:pressed">
+      <Setter Property="Background" Value="#712A1A" />
+      <Setter Property="BorderBrush" Value="#712A1A" />
+    </Style>
+    <Style Selector="Button.paper.danger">
+      <Setter Property="BorderBrush" Value="#C9B3A5" />
+      <Setter Property="Foreground" Value="#8C3C2B" />
+    </Style>
+    <Style Selector="Button.paper.danger:pointerover">
+      <Setter Property="Background" Value="#F6E6DE" />
+      <Setter Property="BorderBrush" Value="#B99482" />
+    </Style>
+    <Style Selector="Button.paper.danger:pressed">
+      <Setter Property="Background" Value="#F0D8CC" />
+    </Style>
+    <Style Selector="Button.paper.ink">
+      <Setter Property="Background" Value="#2B251D" />
+      <Setter Property="BorderBrush" Value="#2B251D" />
+      <Setter Property="Foreground" Value="#F3EEE4" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Height" Value="38" />
+      <Setter Property="Padding" Value="0" />
+    </Style>
+    <Style Selector="Button.paper.ink:pointerover">
+      <Setter Property="Background" Value="#393024" />
+      <Setter Property="BorderBrush" Value="#393024" />
+    </Style>
+    <Style Selector="Button.paper.ink:pressed">
+      <Setter Property="Background" Value="#44392C" />
+      <Setter Property="BorderBrush" Value="#44392C" />
+    </Style>
+    <Style Selector="Button.paper.neutral">
+      <Setter Property="BorderBrush" Value="#CDC2AE" />
+      <Setter Property="Foreground" Value="#5F5547" />
+    </Style>
+    <Style Selector="Button.paper.side">
+      <Setter Property="Height" Value="30" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="FontWeight" Value="Normal" />
+    </Style>
+    <Style Selector="Button.paper.tiny">
+      <Setter Property="Height" Value="23" />
+      <Setter Property="Padding" Value="8,0" />
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="FontWeight" Value="Normal" />
+      <Setter Property="CornerRadius" Value="3" />
+      <Setter Property="BorderBrush" Value="#D8CEBC" />
+      <Setter Property="Foreground" Value="#6F6558" />
+    </Style>
+    <Style Selector="Button.paper.tiny:pointerover">
+      <Setter Property="Background" Value="#EFE5D6" />
+      <Setter Property="BorderBrush" Value="#CABCA6" />
+    </Style>
+    <Style Selector="Button.paper.chrome">
+      <Setter Property="Height" Value="36" />
+      <Setter Property="Width" Value="46" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.paper.chrome:pointerover">
+      <Setter Property="Background" Value="#E0D6C5" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.paper.chrome:pressed">
+      <Setter Property="Background" Value="#D7CCB9" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.paper.chrome:focus-visible">
+      <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.copy">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="#C9A595" />
+      <Setter Property="BorderThickness" Value="0,0,0,1" />
+      <Setter Property="Foreground" Value="#A4562F" />
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="Height" Value="16" />
+      <Setter Property="Width" Value="52" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="Padding" Value="0,0,0,1" />
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="HorizontalContentAlignment" Value="Right" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  Padding="{TemplateBinding Padding}">
+            <StackPanel Orientation="Horizontal"
+                        Spacing="4"
+                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                        VerticalAlignment="Center">
+              <Viewbox Width="11" Height="11" Stretch="Uniform">
+                <Canvas Width="24" Height="24">
+                  <Path Data="{StaticResource IconClipboardCheck}"
+                        Stroke="{TemplateBinding Foreground}"
+                        StrokeThickness="2"
+                        StrokeLineCap="Round"
+                        StrokeJoin="Round" />
+                </Canvas>
+              </Viewbox>
+              <ContentPresenter Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                Foreground="{TemplateBinding Foreground}"
+                                FontFamily="{TemplateBinding FontFamily}"
+                                FontSize="{TemplateBinding FontSize}"
+                                FontWeight="{TemplateBinding FontWeight}"
+                                LetterSpacing="{TemplateBinding LetterSpacing}"
+                                VerticalContentAlignment="Center" />
+            </StackPanel>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="Button.copy:pointerover">
+      <Setter Property="Opacity" Value="0.72" />
+    </Style>
+    <Style Selector="Button.copy:pressed">
+      <Setter Property="Opacity" Value="0.56" />
+    </Style>
+    <Style Selector="Button.copy:disabled">
+      <Setter Property="Opacity" Value="0.4" />
+    </Style>
+    <Style Selector="Button.copy.done">
+      <Setter Property="Foreground" Value="#3D6A52" />
+      <Setter Property="BorderBrush" Value="#96AA90" />
+    </Style>
   </Application.Styles>
 </Application>

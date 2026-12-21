@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <title>A · 浅色原生</title>
+  <meta name="viewport" content="width=1280, height=800">
+  <meta name="canvas-width" content="1280">
+  <meta name="canvas-height" content="800">
+  <meta name="canvas-description" content="浅色 Fluent 风格：蓝色主操作，左侧带字母头像的游戏列表，统计收在整块卡片里，游玩记录是行式时间线。">
+  <style>:root{--color-bg:#f5f5f7;--color-surface:#ffffff;--color-ink:#111827;--color-muted:#6b7280;--color-line:#e5e7eb;--color-accent:#4c8dff;--space-xs:4px;--space-sm:8px;--space-md:16px;--space-lg:24px;--space-xl:32px;--radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-full:9999px;--size-caption:12px;--size-label:14px;--size-body:16px;--size-title:20px;--size-headline:24px;--size-display:32px;--font-body:Inter, system-ui, sans-serif;--shadow-card:0 1px 2px #00000014}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+img{display:block}
+svg:not([data-fill]) > :not([fill]):not([stroke]){fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+section[data-type="page"]{ margin:0 0 24px }</style>
+</head>
+<body style="background-color:#eef1f6">
+<section style="width:1280px;height:800px;background-color:#eef1f6;overflow:hidden">
+    <div style="display:flex;flex-direction:column;width:100%;height:100%;background-color:#eef1f6">
+      
+    <div style="display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0 0 0 14px;height:38px;flex-shrink:0;background-color:#f8fafc;border-width:0 0 1px 0;border-style:solid;border-color:#dde3ec">
+  <div style="display:flex;flex-direction:row;align-items:center;gap:8px">
+    <svg viewBox="0 0 24 24" style="width:15px;height:15px;color:#2f6feb"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></svg>
+    <p style="font-size:12px;font-weight:500;letter-spacing:0.2px;color:#475569">游戏时间记录</p>
+  </div>
+  <div style="display:flex;flex-direction:row;height:38px">
+    <div style="display:flex;align-items:center;justify-content:center;width:46px;height:38px"><p style="font-size:11px;color:#556579">—</p></div>
+    <div style="display:flex;align-items:center;justify-content:center;width:46px;height:38px"><p style="font-size:13px;color:#556579">□</p></div>
+    <div style="display:flex;align-items:center;justify-content:center;width:46px;height:38px"><p style="font-size:13px;color:#556579">×</p></div>
+  </div>
+</div><div style="display:flex;flex-direction:row;width:100%;min-height:0;flex:1 1 0%">
+  <div style="display:flex;flex-direction:column;gap:10px;padding:16px 12px 14px 12px;width:280px;flex-shrink:0;background-color:#f8fafc;border-width:0 1px 0 0;border-style:solid;border-color:#dde3ec">
+    <div style="display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0 6px;height:24px">
+      <p style="font-size:12px;font-weight:600;letter-spacing:0.6px;color:#475569">游戏</p>
+      <p style="font-size:11.5px;color:#556579">5 个</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:4px;min-height:0;flex:1 1 0%;overflow:hidden">
+      <div style="display:flex;flex-direction:row;align-items:center;gap:10px;padding:0 10px;height:54px;background-color:#e8f1ff;border:1px solid #c5dafd;border-radius:8px">
+        <div style="display:flex;align-items:center;justify-content:center;width:34px;height:34px;flex-shrink:0;border-radius:8px;background-image:linear-gradient(135deg,#8a5f20,#4d3410)"><p style="font-size:14px;font-weight:700;color:#ffffff">艾</p></div>
+        <div style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 0%">
+          <p style="font-size:14px;font-weight:600;color:#0f172a;white-space:nowrap">艾尔登法环</p>
+          <p style="font-size:11.5px;color:#556579;white-space:nowrap">老头环 · Steam</p>
+        </div>
+        <div style="width:7px;height:7px;flex-shrink:0;background-color:#1f9d63;border-radius:50%"></div>
+      </div>
+      <div style="display:flex;flex-direction:row;align-items:center;gap:10px;padding:0 10px;height:54px">
+        <div style="display:flex;align-items:center;justify-content:center;width:34px;height:34px;flex-shrink:0;border-radius:8px;background-image:linear-gradient(135deg,#4f607c,#1f2836)"><p style="font-size:14px;font-weight:700;color:#ffffff">空</p></div>
+        <div style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 0%">
+          <p style="font-size:14px;font-weight:500;color:#1e293b;white-space:nowrap">空洞骑士</p>
+          <p style="font-size:11.5px;color:#556579;white-space:nowrap">HK · Steam</p>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:row;align-items:center;gap:10px;padding:0 10px;height:54px">
+        <div style="display:flex;align-items:center;justify-content:center;width:34px;height:34px;flex-shrink:0;border-radius:8px;background-image:linear-gradient(135deg,#4f7a48,#294a2c)"><p style="font-size:14px;font-weight:700;color:#ffffff">星</p></div>
+        <div style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 0%">
+          <p style="font-size:14px;font-weight:500;color:#1e293b;white-space:nowrap">星露谷物语</p>
+          <p style="font-size:11.5px;color:#556579;white-space:nowrap">Stardew · Xbox</p>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:row;align-items:center;gap:10px;padding:0 10px;height:54px">
+        <div style="display:flex;align-items:center;justify-content:center;width:34px;height:34px;flex-shrink:0;border-radius:8px;background-image:linear-gradient(135deg,#a54b36,#60251b)"><p style="font-size:14px;font-weight:700;color:#ffffff">悟</p></div>
+        <div style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 0%">
+          <p style="font-size:14px;font-weight:500;color:#1e293b;white-space:nowrap">黑神话：悟空</p>
+          <p style="font-size:11.5px;color:#556579;white-space:nowrap">黑猴 · WeGame</p>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:row;align-items:center;gap:10px;padding:0 10px;height:54px">
+        <div style="display:flex;align-items:center;justify-content:center;width:34px;height:34px;flex-shrink:0;border-radius:8px;background-image:linear-gradient(135deg,#a4532e,#5e2a15)"><p style="font-size:14px;font-weight:700;color:#ffffff">哈</p></div>
+        <div style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 0%">
+          <p style="font-size:14px;font-weight:500;color:#1e293b;white-space:nowrap">哈迪斯 II</p>
+          <p style="font-size:11.5px;color:#556579;white-space:nowrap">Hades II · Steam</p>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;padding:2px 0 0 0">
+      <div style="display:flex;align-items:center;justify-content:center;gap:6px;height:38px;background-color:#2f6feb;border-radius:8px">
+        <svg viewBox="0 0 24 24" style="width:14px;height:14px;color:#ffffff"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+        <p style="font-size:13px;font-weight:600;color:#ffffff">新建游戏</p>
+      </div>
+      <div style="display:flex;flex-direction:row;gap:8px">
+        <div style="display:flex;align-items:center;justify-content:center;height:32px;flex:1 1 0%;background-color:#ffffff;border:1px solid #dde3ec;border-radius:8px"><p style="font-size:12.5px;font-weight:500;color:#334155">编辑</p></div>
+        <div style="display:flex;align-items:center;justify-content:center;height:32px;flex:1 1 0%;background-color:#ffffff;border:1px solid #f0d7d4;border-radius:8px"><p style="font-size:12.5px;font-weight:500;color:#b42318">删除</p></div>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:16px;padding:22px 28px 20px 28px;min-width:0;flex:1 1 0%;overflow:hidden"><div style="display:flex;flex-direction:row;align-items:flex-start;justify-content:space-between;gap:16px;flex-shrink:0">
+  <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+    <p style="font-size:28px;font-weight:600;line-height:1.2;color:#0f172a;white-space:nowrap">艾尔登法环</p>
+    <p style="font-size:13px;color:#556579">老头环 · Steam</p>
+  </div>
+  <div style="display:flex;flex-direction:row;align-items:center;gap:6px;padding:0 11px;height:28px;flex-shrink:0;background-color:#e7f6ee;border:1px solid #b8e3cc;border-radius:999px">
+    <div style="width:7px;height:7px;background-color:#1f8a5b;border-radius:50%"></div>
+    <p style="font-size:12px;font-weight:600;color:#16653f">正在游玩</p>
+  </div>
+</div><div style="display:flex;flex-direction:row;align-items:center;gap:8px;flex-shrink:0">
+  <div style="display:flex;align-items:center;justify-content:center;padding:0 16px;height:36px;background-color:#edf1f6;border:1px solid #dde3ec;border-radius:8px"><p style="font-size:13px;font-weight:500;color:#5b6b80">开始游戏</p></div>
+  <div style="display:flex;align-items:center;justify-content:center;padding:0 20px;height:36px;background-color:#2f6feb;border-radius:8px"><p style="font-size:13px;font-weight:600;color:#ffffff">暂停</p></div>
+  <div style="display:flex;align-items:center;justify-content:center;padding:0 16px;height:36px;background-color:#edf1f6;border:1px solid #dde3ec;border-radius:8px"><p style="font-size:13px;font-weight:500;color:#5b6b80">恢复</p></div>
+  <div style="display:flex;align-items:center;justify-content:center;padding:0 16px;height:36px;background-color:#ffffff;border:1px solid #e5d4d2;border-radius:8px"><p style="font-size:13px;font-weight:500;color:#b42318">结束游戏</p></div>
+</div><div style="display:flex;flex-direction:row;height:110px;flex-shrink:0;background-color:#ffffff;border:1px solid #e2e8f0;border-radius:10px;box-shadow:0 1px 2px #0f172a0f">
+  <div style="display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:13px 16px;min-width:0;flex:1 1 0%;border-width:0 1px 0 0;border-style:solid;border-color:#edf0f4">
+    <div style="display:flex;flex-direction:row;align-items:center;justify-content:space-between">
+      <p style="font-size:12px;font-weight:500;color:#556579">累计时长</p>
+      <div style="display:flex;flex-direction:row;align-items:center;gap:4px">
+        <svg viewBox="0 0 24 24" style="width:11px;height:11px;color:#2f6feb"><rect height="4" rx="1" ry="1" width="8" x="8" y="2"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="m9 14 2 2 4-4"></path></svg>
+        <p style="font-size:11px;font-weight:500;color:#2f6feb">复制</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:row;align-items:flex-end;gap:5px">
+      <p style="font-size:32px;font-weight:600;line-height:1;color:#0f172a">128640</p>
+      <p style="font-size:12px;line-height:1.4;color:#556579">秒</p>
+    </div>
+    <p style="font-size:11px;color:#5b6b80">约 35 小时 44 分</p>
+  </div>
+  <div style="display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:13px 16px;min-width:0;flex:1 1 0%;border-width:0 1px 0 0;border-style:solid;border-color:#edf0f4">
+    <div style="display:flex;flex-direction:row;align-items:center;justify-content:space-between">
+      <p style="font-size:12px;font-weight:500;color:#556579">游玩次数</p>
+      <div style="display:flex;flex-direction:row;align-items:center;gap:4px">
+        <svg viewBox="0 0 24 24" style="width:11px;height:11px;color:#2f6feb"><rect height="4" rx="1" ry="1" width="8" x="8" y="2"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="m9 14 2 2 4-4"></path></svg>
+        <p style="font-size:11px;font-weight:500;color:#2f6feb">复制</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:row;align-items:flex-end;gap:5px">
+      <p style="font-size:32px;font-weight:600;line-height:1;color:#0f172a">42</p>
+      <p style="font-size:12px;line-height:1.4;color:#556579">次</p>
+    </div>
+    <p style="font-size:11px;color:#5b6b80">已完成的游玩记录</p>
+  </div>
+  <div style="display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:13px 16px;min-width:0;flex:1 1 0%;border-width:0 1px 0 0;border-style:solid;border-color:#edf0f4">
+    <div style="display:flex;flex-direction:row;align-items:center;justify-content:space-between">
+      <p style="font-size:12px;font-weight:500;color:#556579">首次游玩</p>
+      <div style="display:flex;flex-direction:row;align-items:center;gap:4px">
+        <svg viewBox="0 0 24 24" style="width:11px;height:11px;color:#2f6feb"><rect height="4" rx="1" ry="1" width="8" x="8" y="2"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="m9 14 2 2 4-4"></path></svg>
+        <p style="font-size:11px;font-weight:500;color:#2f6feb">复制</p>
+      </div>
+    </div>
+    <p style="font-family:Consolas, &quot;Microsoft YaHei UI&quot;, system-ui, sans-serif;font-size:13px;font-weight:500;line-height:1.5;color:#1e293b;white-space:nowrap">2026-09-18 21:14:08</p>
+  </div>
+  <div style="display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:13px 16px;min-width:0;flex:1 1 0%">
+    <div style="display:flex;flex-direction:row;align-items:center;justify-content:space-between">
+      <p style="font-size:12px;font-weight:500;color:#556579">最后游玩</p>
+      <div style="display:flex;flex-direction:row;align-items:center;gap:4px">
+        <svg viewBox="0 0 24 24" style="width:11px;height:11px;color:#2f6feb"><rect height="4" rx="1" ry="1" width="8" x="8" y="2"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="m9 14 2 2 4-4"></path></svg>
+        <p style="font-size:11px;font-weight:500;color:#2f6feb">复制</p>
+      </div>
+    </div>
+    <p style="font-family:Consolas, &quot;Microsoft YaHei UI&quot;, system-ui, sans-serif;font-size:13px;font-weight:500;line-height:1.5;color:#1e293b;white-space:nowrap">2026-12-21 23:48:12</p>
+  </div>
+</div><div style="display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 0%">
+  <div style="display:flex;flex-direction:row;align-items:center;justify-content:space-between;height:24px;flex-shrink:0">
+    <p style="font-size:15px;font-weight:600;color:#0f172a">游玩记录</p>
+    <p style="font-size:12px;color:#5b6b80">42 条</p>
+  </div>
+  <div style="display:flex;flex-direction:column;min-height:0;flex:1 1 0%;background-color:#ffffff;border:1px solid #e2e8f0;border-radius:10px;box-shadow:0 1px 2px #0f172a0f;overflow:hidden"><div style="display:flex;flex-direction:column;flex-shrink:0">
+  <div style="display:flex;flex-direction:row;align-items:center;gap:8px;padding:0 16px;height:48px;background-color:#f8fbff;border-width:0 0 1px 0;border-style:solid;border-color:#e8eef7">
+    <svg viewBox="0 0 24 24" style="width:14px;height:14px;flex-shrink:0;color:#556579"><path d="m6 9 6 6 6-6"></path></svg>
+    <p style="font-size:14px;font-weight:600;color:#0f172a;white-space:nowrap">第 42 次游玩</p>
+    <div style="display:flex;flex-direction:row;align-items:center;padding:0 8px;height:22px;background-color:#e7f6ee;border-radius:999px"><p style="font-size:11px;font-weight:600;color:#16653f">正在游玩</p></div>
+    <div style="flex:1 1 0%"></div>
+    <p style="font-family:Consolas, &quot;Microsoft YaHei UI&quot;, system-ui, sans-serif;font-size:12px;color:#556579;white-space:nowrap">2026-12-21 22:24:25 · 有效时长 1 小时 23 分 47 秒</p>
+  </div>
+  <div style="display:flex;flex-direction:column;padding:8px 16px 10px 16px">
+    <div style="display:flex;flex-direction:row;align-items:center;gap:10px;height:32px">
+      <p style="font-family:Consolas, &quot;Microsoft YaHei UI&quot;, system-ui, sans-serif;font-size:12.5px;color:#556579;white-space:nowrap">2026-12-21 22:24:25</p>
+      <p style="width:44px;font-size:12px;font-weight:600;color:#16653f">开始</p>
+      <div style="flex:1 1 0%"></div>
+      <div style="display:flex;align-items:center;justify-content:center;padding:0 11px;height:24px;background-color:#ffffff;border:1px solid #e2e8f0;border-radius:6px"><p style="font-size:12px;color:#475569">修改</p></div>
+    </div>
+    <div style="display:flex;flex-direction:row;align-items:center;gap:10px;height:32px">
+      <p style="font-family:Consolas, &quot;Microsoft YaHei UI&quot;, system-ui, sans-serif;font-size:12.5px;color:#556579;white-space:nowrap">2026-12-21 22:51:03</p>
+      <p style="width:44px;font-size:12px;font-weight:600;color:#9a5b0a">暂停</p>
+      <div style="flex:1 1 0%"></div>
+      <div style="display:flex;align-items:center;justify-content:center;padding:0 11px;height:24px;background-color:#ffffff;border:1px solid #e2e8f0;border-radius:6px"><p style="font-size:12px;color:#475569">修改</p></div>
+    </div>
+    <div style="display:flex;flex-direction:row;align-items:center;gap:10px;height:32px">
+      <p style="font-family:Consolas, &quot;Microsoft YaHei UI&quot;, system-ui, sans-serif;font-size:12.5px;color:#556579;white-space:nowrap">2026-12-21 23:02:18</p>
+      <p style="width:44px;font-size:12px;font-weight:600;color:#1d4ed8">恢复</p>
+      <div style="flex:1 1 0%"></div>
+      <div style="display:flex;align-items:center;justify-content:center;padding:0 11px;height:24px;background-color:#ffffff;border:1px solid #e2e8f0;border-radius:6px"><p style="font-size:12px;color:#475569">修改</p></div>
+    </div>
+  </div>
+</div><div style="display:flex;flex-direction:row;align-items:center;gap:8px;padding:0 16px;height:50px;flex-shrink:0;border-width:1px 0 0 0;border-style:solid;border-color:#edf0f4">
+  <svg viewBox="0 0 24 24" style="width:14px;height:14px;flex-shrink:0;color:#94a3b8"><path d="m9 18 6-6-6-6"></path></svg>
+  <p style="font-size:14px;font-weight:600;color:#1e293b;white-space:nowrap">第 41 次游玩</p>
+  <div style="display:flex;align-items:center;padding:0 8px;height:22px;background-color:#f1f5f9;border-radius:999px"><p style="font-size:11px;font-weight:500;color:#556579">已结束</p></div>
+  <div style="flex:1 1 0%"></div>
+  <p style="font-family:Consolas, &quot;Microsoft YaHei UI&quot;, system-ui, sans-serif;font-size:12px;color:#556579;white-space:nowrap">2026-12-21 20:10:05 · 有效时长 3 小时 38 分 7 秒</p>
+</div><div style="display:flex;flex-direction:row;align-items:center;gap:8px;padding:0 16px;height:50px;flex-shrink:0;border-width:1px 0 0 0;border-style:solid;border-color:#edf0f4">
+  <svg viewBox="0 0 24 24" style="width:14px;height:14px;flex-shrink:0;color:#94a3b8"><path d="m9 18 6-6-6-6"></path></svg>
+  <p style="font-size:14px;font-weight:600;color:#1e293b;white-space:nowrap">第 40 次游玩</p>
+  <div style="display:flex;align-items:center;padding:0 8px;height:22px;background-color:#f1f5f9;border-radius:999px"><p style="font-size:11px;font-weight:500;color:#556579">已结束</p></div>
+  <div style="flex:1 1 0%"></div>
+  <p style="font-family:Consolas, &quot;Microsoft YaHei UI&quot;, system-ui, sans-serif;font-size:12px;color:#556579;white-space:nowrap">2026-12-20 21:02:11 · 有效时长 2 小时 15 分 4 秒</p>
+</div><div style="display:flex;flex-direction:row;align-items:center;gap:8px;padding:0 16px;height:50px;flex-shrink:0;border-width:1px 0 0 0;border-style:solid;border-color:#edf0f4">
+  <svg viewBox="0 0 24 24" style="width:14px;height:14px;flex-shrink:0;color:#94a3b8"><path d="m9 18 6-6-6-6"></path></svg>
+  <p style="font-size:14px;font-weight:600;color:#1e293b;white-space:nowrap">第 39 次游玩</p>
+  <div style="display:flex;align-items:center;padding:0 8px;height:22px;background-color:#f1f5f9;border-radius:999px"><p style="font-size:11px;font-weight:500;color:#556579">已结束</p></div>
+  <div style="flex:1 1 0%"></div>
+  <p style="font-family:Consolas, &quot;Microsoft YaHei UI&quot;, system-ui, sans-serif;font-size:12px;color:#556579;white-space:nowrap">2026-12-19 19:48:30 · 有效时长 1 小时 52 分 12 秒</p>
+</div><div style="display:flex;flex-direction:row;align-items:center;gap:8px;padding:0 16px;height:50px;flex-shrink:0;border-width:1px 0 0 0;border-style:solid;border-color:#edf0f4">
+  <svg viewBox="0 0 24 24" style="width:14px;height:14px;flex-shrink:0;color:#94a3b8"><path d="m9 18 6-6-6-6"></path></svg>
+  <p style="font-size:14px;font-weight:600;color:#1e293b;white-space:nowrap">第 38 次游玩</p>
+  <div style="display:flex;align-items:center;padding:0 8px;height:22px;background-color:#f1f5f9;border-radius:999px"><p style="font-size:11px;font-weight:500;color:#556579">已结束</p></div>
+  <div style="flex:1 1 0%"></div>
+  <p style="font-family:Consolas, &quot;Microsoft YaHei UI&quot;, system-ui, sans-serif;font-size:12px;color:#556579;white-space:nowrap">2026-12-18 22:31:44 · 有效时长 2 小时 41 分 30 秒</p>
+</div></div>
+</div></div>
+</div></div>
+  </section>
+</body>
+</html>

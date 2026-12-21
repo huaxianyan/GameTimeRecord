@@ -1,283 +1,615 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="clr-namespace:GameTimeRecord.App.ViewModels"
+        xmlns:controls="clr-namespace:GameTimeRecord.App.Controls"
         x:Class="GameTimeRecord.App.Views.MainWindow"
         x:DataType="vm:MainViewModel"
         x:CompileBindings="True"
         Title="游戏时间记录"
         Icon="/Assets/app.ico"
-        Width="1180" Height="760"
-        MinWidth="980" MinHeight="640"
+        Width="1280" Height="800"
+        MinWidth="1120" MinHeight="680"
+        Background="#F3EEE4"
+        WindowDecorations="BorderOnly"
+        FontFamily="Microsoft YaHei UI"
         WindowStartupLocation="CenterScreen">
 
   <Window.Styles>
-    <Style Selector="TextBlock.caption">
+    <Style Selector="TextBlock.side-title">
       <Setter Property="FontSize" Value="12" />
-      <Setter Property="Opacity" Value="0.6" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#5F5344" />
+      <Setter Property="LetterSpacing" Value="2" />
+    </Style>
+    <Style Selector="TextBlock.side-count">
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="Foreground" Value="#6B6052" />
+    </Style>
+    <Style Selector="TextBlock.game-index">
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="Foreground" Value="#6B6052" />
+      <Setter Property="FontFamily" Value="Consolas, Georgia, serif" />
+    </Style>
+    <Style Selector="TextBlock.game-index.current">
+      <Setter Property="Foreground" Value="#9C3A26" />
+    </Style>
+    <Style Selector="TextBlock.game-name">
+      <Setter Property="FontSize" Value="13.5" />
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="Foreground" Value="#3E362B" />
+    </Style>
+    <Style Selector="TextBlock.game-name.current">
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#231E17" />
+    </Style>
+    <Style Selector="TextBlock.game-meta">
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="Foreground" Value="#6B6052" />
+    </Style>
+    <Style Selector="TextBlock.game-meta.current">
+      <Setter Property="FontSize" Value="11.5" />
     </Style>
 
-    <Style Selector="Border.card">
-      <Setter Property="Padding" Value="16" />
-      <Setter Property="CornerRadius" Value="10" />
-      <Setter Property="BorderThickness" Value="1" />
-      <Setter Property="BorderBrush" Value="#33808080" />
-      <Setter Property="Background" Value="#0D808080" />
+    <Style Selector="TextBlock.overline">
+      <Setter Property="FontSize" Value="10" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#6F6558" />
+      <Setter Property="LetterSpacing" Value="2" />
+    </Style>
+    <Style Selector="TextBlock.page-title">
+      <Setter Property="FontSize" Value="36" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Foreground" Value="#241F18" />
+      <Setter Property="FontFamily" Value="STSong, SimSun, Georgia" />
+      <Setter Property="LineHeight" Value="40" />
+    </Style>
+    <Style Selector="TextBlock.inline-meta">
+      <Setter Property="FontSize" Value="12.5" />
+      <Setter Property="Foreground" Value="#6F6558" />
+    </Style>
+    <Style Selector="Ellipse.status-dot">
+      <Setter Property="Fill" Value="#B5AA98" />
+    </Style>
+    <Style Selector="Ellipse.status-dot.playing">
+      <Setter Property="Fill" Value="#9C3A26" />
+    </Style>
+    <Style Selector="Ellipse.status-dot.paused">
+      <Setter Property="Fill" Value="#B07A23" />
+    </Style>
+    <Style Selector="TextBlock.status-text">
+      <Setter Property="FontSize" Value="12.5" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#6F6558" />
+      <Setter Property="LetterSpacing" Value="0.5" />
+    </Style>
+    <Style Selector="TextBlock.status-text.playing">
+      <Setter Property="Foreground" Value="#9C3A26" />
+    </Style>
+    <Style Selector="TextBlock.status-text.paused">
+      <Setter Property="Foreground" Value="#8A6118" />
     </Style>
 
-    <Style Selector="Border.pill">
-      <Setter Property="Padding" Value="9,2" />
-      <Setter Property="CornerRadius" Value="10" />
-      <Setter Property="BorderThickness" Value="1" />
+    <Style Selector="TextBlock.stat-label">
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#736859" />
+      <Setter Property="LetterSpacing" Value="0.8" />
+    </Style>
+    <Style Selector="TextBlock.stat-total">
+      <Setter Property="FontSize" Value="58" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#241F18" />
+      <Setter Property="FontFamily" Value="Georgia, STSong, serif" />
+      <Setter Property="LineHeight" Value="56" />
+      <Setter Property="VerticalAlignment" Value="Bottom" />
+    </Style>
+    <Style Selector="TextBlock.stat-count">
+      <Setter Property="FontSize" Value="42" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#241F18" />
+      <Setter Property="FontFamily" Value="Georgia, STSong, serif" />
+      <Setter Property="LineHeight" Value="42" />
+      <Setter Property="VerticalAlignment" Value="Bottom" />
+    </Style>
+    <Style Selector="TextBlock.stat-unit">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Foreground" Value="#6F6558" />
+      <Setter Property="VerticalAlignment" Value="Bottom" />
+    </Style>
+    <Style Selector="TextBlock.stat-sub">
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="Foreground" Value="#736859" />
+      <Setter Property="LetterSpacing" Value="0.2" />
+    </Style>
+    <Style Selector="TextBlock.stat-date">
+      <Setter Property="FontSize" Value="16" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#2B251D" />
+      <Setter Property="FontFamily" Value="Consolas, Microsoft YaHei UI" />
+      <Setter Property="LineHeight" Value="21" />
+    </Style>
+    <Style Selector="TextBlock.stat-time">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="Foreground" Value="#6B6052" />
+      <Setter Property="FontFamily" Value="Consolas, Microsoft YaHei UI" />
+    </Style>
+
+    <Style Selector="TextBlock.timeline-title">
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#2B251D" />
+      <Setter Property="LetterSpacing" Value="0.5" />
+    </Style>
+    <Style Selector="TextBlock.timeline-count">
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="Foreground" Value="#6F6558" />
+    </Style>
+    <Style Selector="TextBlock.empty-text">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Foreground" Value="#6F6558" />
+      <Setter Property="LetterSpacing" Value="0.5" />
+    </Style>
+
+    <Style Selector="ToggleButton.session">
+      <Setter Property="Background" Value="Transparent" />
       <Setter Property="BorderBrush" Value="Transparent" />
-      <Setter Property="Background" Value="#16808080" />
-    </Style>
-    <Style Selector="Border.pill.playing">
-      <Setter Property="Background" Value="#261F9D63" />
-      <Setter Property="BorderBrush" Value="#5536A773" />
-    </Style>
-    <Style Selector="Border.pill.paused">
-      <Setter Property="Background" Value="#26D99A3A" />
-      <Setter Property="BorderBrush" Value="#55D99A3A" />
-    </Style>
-
-    <Style Selector="Ellipse.dot">
-      <Setter Property="Fill" Value="#8A8F98" />
-    </Style>
-    <Style Selector="Ellipse.dot.playing">
-      <Setter Property="Fill" Value="#36A773" />
-    </Style>
-    <Style Selector="Ellipse.dot.paused">
-      <Setter Property="Fill" Value="#D99A3A" />
-    </Style>
-
-    <Style Selector="Button.copy">
-      <Setter Property="Width" Value="52" />
-      <Setter Property="Height" Value="28" />
-      <Setter Property="Padding" Value="4,2" />
-      <Setter Property="FontSize" Value="12" />
-      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
       <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}">
+            <ContentPresenter Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
     </Style>
-    <Style Selector="Button.copy.done">
-      <Setter Property="Background" Value="#1F8A5B" />
-      <Setter Property="Foreground" Value="White" />
-      <Setter Property="BorderBrush" Value="Transparent" />
+    <Style Selector="ToggleButton.session:pointerover">
+      <Setter Property="Background" Value="#0A3C352B" />
     </Style>
-    <Style Selector="Button.copy.done:pointerover">
-      <Setter Property="Background" Value="#197A4F" />
-      <Setter Property="Foreground" Value="White" />
+    <Style Selector="ToggleButton.session:pressed">
+      <Setter Property="Background" Value="#143C352B" />
+    </Style>
+    <Style Selector="ToggleButton.session:focus-visible">
+      <Setter Property="BorderBrush" Value="#9C3A26" />
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="TextBlock.session-title">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="Foreground" Value="#3C352B" />
+    </Style>
+    <Style Selector="TextBlock.session-title.expanded">
+      <Setter Property="FontSize" Value="13.5" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#241F18" />
+    </Style>
+    <Style Selector="TextBlock.session-status">
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="Foreground" Value="#6B6052" />
+    </Style>
+    <Style Selector="TextBlock.session-status.playing">
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#9C3A26" />
+    </Style>
+    <Style Selector="TextBlock.session-status.paused">
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#8A6118" />
+    </Style>
+    <Style Selector="Border.session-dot">
+      <Setter Property="Background" Value="#B5AA98" />
+    </Style>
+    <Style Selector="Border.session-dot.playing">
+      <Setter Property="Background" Value="#B5442C" />
+    </Style>
+    <Style Selector="Border.session-dot.paused">
+      <Setter Property="Background" Value="#B07A23" />
+    </Style>
+    <Style Selector="TextBlock.session-summary">
+      <Setter Property="FontSize" Value="11.5" />
+      <Setter Property="Foreground" Value="#6B6052" />
+      <Setter Property="FontFamily" Value="Consolas, Microsoft YaHei UI" />
+    </Style>
+    <Style Selector="TextBlock.session-date">
+      <Setter Property="FontSize" Value="11.5" />
+      <Setter Property="Foreground" Value="#736859" />
+      <Setter Property="FontFamily" Value="Consolas, Microsoft YaHei UI" />
+    </Style>
+    <Style Selector="TextBlock.session-duration">
+      <Setter Property="FontSize" Value="11.5" />
+      <Setter Property="Foreground" Value="#5C5346" />
     </Style>
 
-    <Style Selector="Button.small">
-      <Setter Property="Padding" Value="10,3" />
-      <Setter Property="MinHeight" Value="26" />
+    <Style Selector="Border.event-bullet">
+      <Setter Property="Background" Value="#6B6052" />
+    </Style>
+    <Style Selector="Border.event-bullet.start">
+      <Setter Property="Background" Value="#2F6B4F" />
+    </Style>
+    <Style Selector="Border.event-bullet.pause">
+      <Setter Property="Background" Value="#B07A23" />
+    </Style>
+    <Style Selector="Border.event-bullet.resume">
+      <Setter Property="Background" Value="#3E5F8A" />
+    </Style>
+    <Style Selector="Border.event-bullet.end">
+      <Setter Property="Background" Value="#9C3A26" />
+    </Style>
+    <Style Selector="TextBlock.event-time">
       <Setter Property="FontSize" Value="12" />
+      <Setter Property="Foreground" Value="#3C352B" />
+      <Setter Property="FontFamily" Value="Consolas, Microsoft YaHei UI" />
     </Style>
-
-    <Style Selector="Button.danger">
-      <Setter Property="Foreground" Value="#D96A61" />
+    <Style Selector="TextBlock.event-action">
+      <Setter Property="FontSize" Value="11.5" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#5C5346" />
     </Style>
-
-    <Style Selector="ListBox.games ListBoxItem">
-      <Setter Property="Padding" Value="10,8" />
-      <Setter Property="Margin" Value="0,2" />
-      <Setter Property="CornerRadius" Value="8" />
+    <Style Selector="TextBlock.event-action.start">
+      <Setter Property="Foreground" Value="#3D6A52" />
+    </Style>
+    <Style Selector="TextBlock.event-action.pause">
+      <Setter Property="Foreground" Value="#8A6118" />
+    </Style>
+    <Style Selector="TextBlock.event-action.resume">
+      <Setter Property="Foreground" Value="#3A567C" />
+    </Style>
+    <Style Selector="TextBlock.event-action.end">
+      <Setter Property="Foreground" Value="#8C3C2B" />
     </Style>
   </Window.Styles>
 
-  <Grid ColumnDefinitions="300,*">
+  <Grid RowDefinitions="36,*">
+    <controls:PaperTitleBar Grid.Row="0"
+                            Caption="游戏时间记录"
+                            ShowMinimize="True"
+                            ShowMaximize="True" />
 
-    <Border Grid.Column="0" Background="#0A808080" BorderBrush="#33808080" BorderThickness="0,0,1,0">
-      <Grid RowDefinitions="Auto,*,Auto" Margin="16,20,16,16">
-
-        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="4,0,4,10">
-          <TextBlock Text="游戏" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
-          <TextBlock Grid.Column="1" Classes="caption" Text="{Binding GameCountText}" VerticalAlignment="Center" />
-        </Grid>
-
-        <ListBox x:Name="GamesList"
-                 Grid.Row="1"
-                 Classes="games"
-                 ItemsSource="{Binding Games}"
-                 SelectionChanged="GamesList_SelectionChanged"
-                 Background="Transparent"
-                 BorderThickness="0"
-                 Padding="0">
-          <ListBox.ItemTemplate>
-            <DataTemplate x:DataType="vm:GameListItem">
-              <StackPanel Spacing="2">
-                <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
-                <TextBlock Classes="caption" Text="{Binding MetaText}" IsVisible="{Binding HasMeta}" TextTrimming="CharacterEllipsis" />
-              </StackPanel>
-            </DataTemplate>
-          </ListBox.ItemTemplate>
-        </ListBox>
-
-        <StackPanel Grid.Row="2" Spacing="8" Margin="0,12,0,0">
-          <Button Classes="accent"
-                  HorizontalAlignment="Stretch"
-                  HorizontalContentAlignment="Center"
-                  Content="＋ 新建游戏"
-                  Click="AddGame_Click" />
-          <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
-            <Button Grid.Column="0"
-                    HorizontalAlignment="Stretch"
-                    HorizontalContentAlignment="Center"
-                    Content="编辑"
-                    IsEnabled="{Binding HasSelectedGame}"
-                    Click="EditGame_Click" />
-            <Button Grid.Column="1"
-                    Classes="danger"
-                    HorizontalAlignment="Stretch"
-                    HorizontalContentAlignment="Center"
-                    Content="删除"
-                    IsEnabled="{Binding HasSelectedGame}"
-                    Click="DeleteGame_Click" />
+    <Grid Grid.Row="1" ColumnDefinitions="264,*">
+      <Border Grid.Column="0"
+              Background="#EDE6D9"
+              BorderBrush="#D9CFBE"
+              BorderThickness="0,0,1,0">
+        <Grid RowDefinitions="Auto,*,Auto" RowSpacing="14" Margin="20,24,20,20">
+          <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Height="20">
+            <TextBlock Classes="side-title" Text="游戏" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1" Classes="side-count" Text="{Binding GameCountText}" VerticalAlignment="Center" />
           </Grid>
-        </StackPanel>
-      </Grid>
-    </Border>
 
-    <Grid Grid.Column="1" RowDefinitions="Auto,Auto,Auto,*" Margin="28,24,28,20">
+          <ListBox x:Name="GamesList"
+                   Grid.Row="1"
+                   Classes="games"
+                   ItemsSource="{Binding Games}"
+                   SelectionChanged="GamesList_SelectionChanged"
+                   ScrollViewer.VerticalScrollBarVisibility="Auto">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:GameListItem">
+                <Border BorderBrush="#D9CFBE" BorderThickness="0,0,0,1">
+                  <Grid ColumnDefinitions="2,*,Auto" ColumnSpacing="10" Height="{Binding RowHeight}">
+                    <Border Grid.Column="0"
+                            Width="2"
+                            Height="28"
+                            CornerRadius="1"
+                            Background="#B5442C"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            IsVisible="{Binding IsCurrent}" />
+                    <Grid Grid.Column="1" ColumnDefinitions="20,*" ColumnSpacing="10" VerticalAlignment="Center">
+                      <TextBlock Classes="game-index"
+                                 Classes.current="{Binding IsCurrent}"
+                                 Text="{Binding IndexText}"
+                                 VerticalAlignment="Center" />
+                      <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                        <TextBlock Classes="game-name"
+                                   Classes.current="{Binding IsCurrent}"
+                                   Text="{Binding Name}"
+                                   TextTrimming="CharacterEllipsis" />
+                        <TextBlock Classes="game-meta"
+                                   Classes.current="{Binding IsCurrent}"
+                                   Text="{Binding MetaText}"
+                                   IsVisible="{Binding HasMeta}"
+                                   TextTrimming="CharacterEllipsis" />
+                      </StackPanel>
+                    </Grid>
+                    <Ellipse Grid.Column="2"
+                             Width="6"
+                             Height="6"
+                             Fill="#B5442C"
+                             VerticalAlignment="Center"
+                             IsVisible="{Binding ShowPlayingDot}" />
+                    <Ellipse Grid.Column="2"
+                             Width="6"
+                             Height="6"
+                             Fill="#B07A23"
+                             VerticalAlignment="Center"
+                             IsVisible="{Binding ShowPausedDot}" />
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
 
-      <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,18">
-        <StackPanel Spacing="4">
-          <TextBlock Text="{Binding SelectedGameName}" FontSize="28" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
-          <TextBlock Classes="caption" Text="{Binding SelectedGameMeta}" IsVisible="{Binding HasSelectedGameMeta}" TextTrimming="CharacterEllipsis" />
-        </StackPanel>
-        <Border Grid.Column="1"
-                Classes="pill"
-                Classes.playing="{Binding IsPlaying}"
-                Classes.paused="{Binding IsPaused}"
-                VerticalAlignment="Top"
-                IsVisible="{Binding HasSelectedGame}">
-          <StackPanel Orientation="Horizontal" Spacing="6">
-            <Ellipse Classes="dot"
+          <StackPanel Grid.Row="2" Spacing="10">
+            <Button Classes="paper ink"
+                    HorizontalAlignment="Stretch"
+                    Content="＋ 新建游戏"
+                    Click="AddGame_Click" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+              <Button Grid.Column="0"
+                      Classes="paper side neutral"
+                      HorizontalAlignment="Stretch"
+                      Content="编辑"
+                      IsEnabled="{Binding HasSelectedGame}"
+                      Click="EditGame_Click" />
+              <Button Grid.Column="1"
+                      Classes="paper side danger"
+                      HorizontalAlignment="Stretch"
+                      Content="删除"
+                      IsEnabled="{Binding HasSelectedGame}"
+                      Click="DeleteGame_Click" />
+            </Grid>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <Grid Grid.Column="1" RowDefinitions="Auto,Auto,Auto,*" RowSpacing="18" Margin="42,30,42,26">
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="16">
+          <StackPanel Spacing="4" MinWidth="0">
+            <TextBlock Classes="overline" Text="游戏档案" />
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Classes="page-title"
+                         Text="{Binding SelectedGameName}"
+                         TextTrimming="CharacterEllipsis"
+                         MaxWidth="640" />
+              <TextBlock Classes="inline-meta"
+                         Text="{Binding SelectedGameMeta}"
+                         IsVisible="{Binding HasSelectedGameMeta}"
+                         VerticalAlignment="Bottom"
+                         Margin="0,0,0,5"
+                         TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+          </StackPanel>
+          <StackPanel Grid.Column="1"
+                      Orientation="Horizontal"
+                      Spacing="7"
+                      VerticalAlignment="Bottom"
+                      Margin="0,0,0,6"
+                      IsVisible="{Binding HasSelectedGame}">
+            <Ellipse Classes="status-dot"
                      Classes.playing="{Binding IsPlaying}"
                      Classes.paused="{Binding IsPaused}"
-                     Width="7" Height="7" VerticalAlignment="Center" />
-            <TextBlock Text="{Binding SessionStatus}" FontSize="12" FontWeight="SemiBold" />
+                     Width="6"
+                     Height="6"
+                     VerticalAlignment="Center" />
+            <TextBlock Classes="status-text"
+                       Classes.playing="{Binding IsPlaying}"
+                       Classes.paused="{Binding IsPaused}"
+                       Text="{Binding SessionStatus}" />
           </StackPanel>
-        </Border>
-      </Grid>
+        </Grid>
 
-      <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Margin="0,0,0,18">
-        <Button Classes="accent" MinWidth="104" HorizontalContentAlignment="Center" Content="开始游戏" IsEnabled="{Binding CanStart}" Click="Start_Click" />
-        <Button MinWidth="84" HorizontalContentAlignment="Center" Content="暂停" IsEnabled="{Binding IsPlaying}" Click="Pause_Click" />
-        <Button MinWidth="84" HorizontalContentAlignment="Center" Content="恢复" IsEnabled="{Binding IsPaused}" Click="Resume_Click" />
-        <Button MinWidth="84" HorizontalContentAlignment="Center" Content="结束游戏" IsEnabled="{Binding CanEnd}" Click="End_Click" />
-      </StackPanel>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
+          <Button Classes="paper outline"
+                  Content="开始游戏"
+                  IsEnabled="{Binding CanStart}"
+                  Click="Start_Click" />
+          <Button Classes="paper primary"
+                  Content="暂停"
+                  IsEnabled="{Binding IsPlaying}"
+                  Click="Pause_Click" />
+          <Button Classes="paper outline"
+                  Content="恢复"
+                  IsEnabled="{Binding IsPaused}"
+                  Click="Resume_Click" />
+          <Button Classes="paper danger"
+                  Content="结束游戏"
+                  IsEnabled="{Binding CanEnd}"
+                  Click="End_Click" />
+        </StackPanel>
 
-      <Grid Grid.Row="2" ColumnDefinitions="*,*,*,*" Margin="0,0,0,18">
+        <Border Grid.Row="2"
+                BorderBrush="#CFC5B3"
+                BorderThickness="0,1,0,1"
+                Padding="0,16">
+          <Grid ColumnDefinitions="135*,65*,100*,100*">
+            <Border Grid.Column="0" BorderBrush="#D9CFBE" BorderThickness="0,0,1,0" Padding="0,0,22,0">
+              <StackPanel Spacing="6">
+                <Grid ColumnDefinitions="*,Auto" Height="18">
+                  <TextBlock Classes="stat-label" Text="累计时长" VerticalAlignment="Center" />
+                  <Button Grid.Column="1" Classes="copy" Content="复制" VerticalAlignment="Center" Click="CopyTotal_Click" />
+                </Grid>
+                <StackPanel Orientation="Horizontal" Spacing="5">
+                  <TextBlock Classes="stat-total" Text="{Binding TotalSeconds}" />
+                  <TextBlock Classes="stat-unit" Text="秒" Margin="0,0,0,6" />
+                </StackPanel>
+                <TextBlock Classes="stat-sub" Text="{Binding TotalDurationText}" />
+              </StackPanel>
+            </Border>
 
-        <Border Grid.Column="0" Classes="card" Margin="0,0,12,0">
-          <Grid RowDefinitions="Auto,*">
-            <Grid ColumnDefinitions="*,Auto">
-              <TextBlock Classes="caption" Text="累计时长" VerticalAlignment="Center" />
-              <Button Grid.Column="1" Classes="copy" Content="复制" Click="CopyTotal_Click" />
-            </Grid>
-            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Bottom" Margin="0,10,0,0">
-              <TextBlock Text="{Binding TotalSeconds}" FontSize="26" FontWeight="SemiBold" FontFamily="Consolas, Microsoft YaHei UI" />
-              <TextBlock Classes="caption" Text="秒" VerticalAlignment="Bottom" Margin="0,0,0,5" />
-            </StackPanel>
+            <Border Grid.Column="1" BorderBrush="#D9CFBE" BorderThickness="0,0,1,0" Padding="22,0">
+              <StackPanel Spacing="6">
+                <Grid ColumnDefinitions="*,Auto" Height="18">
+                  <TextBlock Classes="stat-label" Text="游玩次数" VerticalAlignment="Center" />
+                  <Button Grid.Column="1" Classes="copy" Content="复制" VerticalAlignment="Center" Click="CopyCount_Click" />
+                </Grid>
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                  <TextBlock Classes="stat-count" Text="{Binding PlayCount}" />
+                  <TextBlock Classes="stat-unit" Text="次" Margin="0,0,0,2" />
+                </StackPanel>
+                <TextBlock Classes="stat-sub" Text="{Binding PlayCountSummary}" />
+              </StackPanel>
+            </Border>
+
+            <Border Grid.Column="2" BorderBrush="#D9CFBE" BorderThickness="0,0,1,0" Padding="22,0">
+              <StackPanel Spacing="6">
+                <Grid ColumnDefinitions="*,Auto" Height="18">
+                  <TextBlock Classes="stat-label" Text="首次游玩" VerticalAlignment="Center" />
+                  <Button Grid.Column="1"
+                          Classes="copy"
+                          Content="复制"
+                          VerticalAlignment="Center"
+                          IsEnabled="{Binding CanCopyFirstPlayedAt}"
+                          Click="CopyFirstPlayedAt_Click" />
+                </Grid>
+                <StackPanel Spacing="3">
+                  <TextBlock Classes="stat-date" Text="{Binding FirstPlayedDate}" />
+                  <TextBlock Classes="stat-time"
+                             Text="{Binding FirstPlayedTime}"
+                             IsVisible="{Binding CanCopyFirstPlayedAt}" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+
+            <Border Grid.Column="3" Padding="22,0,0,0">
+              <StackPanel Spacing="6">
+                <Grid ColumnDefinitions="*,Auto" Height="18">
+                  <TextBlock Classes="stat-label" Text="最后游玩" VerticalAlignment="Center" />
+                  <Button Grid.Column="1"
+                          Classes="copy"
+                          Content="复制"
+                          VerticalAlignment="Center"
+                          IsEnabled="{Binding CanCopyLastPlayedAt}"
+                          Click="CopyLastPlayedAt_Click" />
+                </Grid>
+                <StackPanel Spacing="3">
+                  <TextBlock Classes="stat-date" Text="{Binding LastPlayedDate}" />
+                  <TextBlock Classes="stat-time"
+                             Text="{Binding LastPlayedTime}"
+                             IsVisible="{Binding CanCopyLastPlayedAt}" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
           </Grid>
         </Border>
 
-        <Border Grid.Column="1" Classes="card" Margin="0,0,12,0">
-          <Grid RowDefinitions="Auto,*">
-            <Grid ColumnDefinitions="*,Auto">
-              <TextBlock Classes="caption" Text="游玩次数" VerticalAlignment="Center" />
-              <Button Grid.Column="1" Classes="copy" Content="复制" Click="CopyCount_Click" />
-            </Grid>
-            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Bottom" Margin="0,10,0,0">
-              <TextBlock Text="{Binding PlayCount}" FontSize="26" FontWeight="SemiBold" FontFamily="Consolas, Microsoft YaHei UI" />
-              <TextBlock Classes="caption" Text="次" VerticalAlignment="Bottom" Margin="0,0,0,5" />
-            </StackPanel>
+        <Grid Grid.Row="3" RowDefinitions="Auto,*" RowSpacing="8" MinHeight="0">
+          <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Height="22">
+            <TextBlock Classes="timeline-title" Text="游玩记录" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1" Classes="timeline-count" Text="{Binding SessionCountText}" VerticalAlignment="Center" />
           </Grid>
-        </Border>
 
-        <Border Grid.Column="2" Classes="card" Margin="0,0,12,0">
-          <Grid RowDefinitions="Auto,*">
-            <Grid ColumnDefinitions="*,Auto">
-              <TextBlock Classes="caption" Text="首次游玩" VerticalAlignment="Center" />
-              <Button Grid.Column="1" Classes="copy" Content="复制" IsEnabled="{Binding CanCopyFirstPlayedAt}" Click="CopyFirstPlayedAt_Click" />
-            </Grid>
-            <TextBlock Grid.Row="1"
-                       Text="{Binding FirstPlayedAt}"
-                       FontSize="14"
-                       FontFamily="Consolas, Microsoft YaHei UI"
-                       VerticalAlignment="Bottom"
-                       Margin="0,10,0,0"
-                       TextTrimming="CharacterEllipsis" />
-          </Grid>
-        </Border>
+          <Grid Grid.Row="1">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+              <ItemsControl ItemsSource="{Binding PlaySessionGroups}" HorizontalAlignment="Stretch">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:PlaySessionGroupViewModel">
+                    <StackPanel HorizontalAlignment="Stretch">
+                      <Grid HorizontalAlignment="Stretch">
+                        <Border Height="1"
+                                VerticalAlignment="Top"
+                                Background="#DDD3C1"
+                                IsVisible="{Binding IsCollapsed}" />
+                        <ToggleButton Classes="session"
+                                      IsChecked="{Binding IsExpanded, Mode=TwoWay}"
+                                      Height="{Binding HeaderHeight}">
+                          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                              <Viewbox Width="14" Height="14" IsVisible="{Binding IsExpanded}">
+                                <Canvas Width="24" Height="24">
+                                  <Path Data="{StaticResource IconChevronDown}" Stroke="#6F6558" StrokeThickness="2"
+                                        StrokeLineCap="Round" StrokeJoin="Round" />
+                                </Canvas>
+                              </Viewbox>
+                              <Viewbox Width="13" Height="13" IsVisible="{Binding IsCollapsed}">
+                                <Canvas Width="24" Height="24">
+                                  <Path Data="{StaticResource IconChevronRight}" Stroke="#6B6052" StrokeThickness="2"
+                                        StrokeLineCap="Round" StrokeJoin="Round" />
+                                </Canvas>
+                              </Viewbox>
+                              <TextBlock Classes="session-title"
+                                         Classes.expanded="{Binding IsExpanded}"
+                                         Text="{Binding Title}"
+                                         VerticalAlignment="Center" />
+                              <Border Classes="session-dot"
+                                      Classes.playing="{Binding IsPlayingStatus}"
+                                      Classes.paused="{Binding IsPausedStatus}"
+                                      Width="5" Height="5" CornerRadius="2.5"
+                                      VerticalAlignment="Center"
+                                      IsVisible="{Binding IsExpanded}" />
+                              <TextBlock Classes="session-status"
+                                         Classes.playing="{Binding IsPlayingStatus}"
+                                         Classes.paused="{Binding IsPausedStatus}"
+                                         Text="{Binding Status}"
+                                         VerticalAlignment="Center" />
+                            </StackPanel>
 
-        <Border Grid.Column="3" Classes="card">
-          <Grid RowDefinitions="Auto,*">
-            <Grid ColumnDefinitions="*,Auto">
-              <TextBlock Classes="caption" Text="最后游玩" VerticalAlignment="Center" />
-              <Button Grid.Column="1" Classes="copy" Content="复制" IsEnabled="{Binding CanCopyLastPlayedAt}" Click="CopyLastPlayedAt_Click" />
-            </Grid>
-            <TextBlock Grid.Row="1"
-                       Text="{Binding LastPlayedAt}"
-                       FontSize="14"
-                       FontFamily="Consolas, Microsoft YaHei UI"
-                       VerticalAlignment="Bottom"
-                       Margin="0,10,0,0"
-                       TextTrimming="CharacterEllipsis" />
-          </Grid>
-        </Border>
-      </Grid>
-
-      <Grid Grid.Row="3" RowDefinitions="Auto,*">
-        <TextBlock Text="游玩记录" FontSize="16" FontWeight="SemiBold" Margin="2,0,0,10" />
-
-        <Grid Grid.Row="1">
-          <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-            <ItemsControl ItemsSource="{Binding PlaySessionGroups}">
-              <ItemsControl.ItemTemplate>
-                <DataTemplate x:DataType="vm:PlaySessionGroupViewModel">
-                  <Expander Margin="0,0,0,8" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
-                            IsExpanded="{Binding IsExpanded, Mode=OneTime}">
-                    <Expander.Header>
-                      <StackPanel Spacing="4" Margin="2,2,8,2">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                          <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
-                          <Border Classes="pill"
-                                  Classes.playing="{Binding IsPlayingStatus}"
-                                  Classes.paused="{Binding IsPausedStatus}"
-                                  VerticalAlignment="Center">
-                            <TextBlock Text="{Binding Status}" FontSize="11" FontWeight="SemiBold" />
-                          </Border>
-                        </StackPanel>
-                        <TextBlock Classes="caption" Text="{Binding Summary}" />
-                      </StackPanel>
-                    </Expander.Header>
-
-                    <ItemsControl ItemsSource="{Binding Events}" Margin="0,6,0,0">
-                      <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="vm:PlayEventRow">
-                          <Grid ColumnDefinitions="22,52,*,Auto" MinHeight="38">
-                            <Border Grid.Column="0" Width="1" Background="#33808080" HorizontalAlignment="Center"
-                                    IsVisible="{Binding HasFollowing}" />
-                            <Ellipse Grid.Column="0" Width="7" Height="7" Fill="#8A8F98"
-                                     HorizontalAlignment="Center" VerticalAlignment="Center" />
-                            <TextBlock Grid.Column="1" Text="{Binding Action}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" />
-                            <TextBlock Grid.Column="2" Text="{Binding LocalTime}" FontFamily="Consolas, Microsoft YaHei UI" FontSize="13"
-                                       Opacity="0.78" VerticalAlignment="Center" />
-                            <Button Grid.Column="3" Classes="small" Content="修改" Tag="{Binding}" Click="EditEvent_Click" />
+                            <TextBlock Grid.Column="2"
+                                       Classes="session-summary"
+                                       Text="{Binding Summary}"
+                                       VerticalAlignment="Center"
+                                       IsVisible="{Binding IsExpanded}" />
+                            <StackPanel Grid.Column="2"
+                                        Orientation="Horizontal"
+                                        Spacing="8"
+                                        VerticalAlignment="Center"
+                                        IsVisible="{Binding IsCollapsed}">
+                              <TextBlock Classes="session-date" Text="{Binding StartedAt}" />
+                              <TextBlock Classes="session-date" Text="·" />
+                              <TextBlock Classes="session-duration" Text="{Binding DurationLabel}" />
+                            </StackPanel>
                           </Grid>
-                        </DataTemplate>
-                      </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                  </Expander>
-                </DataTemplate>
-              </ItemsControl.ItemTemplate>
-            </ItemsControl>
-          </ScrollViewer>
+                        </ToggleButton>
+                      </Grid>
 
-          <TextBlock Classes="caption" Text="还没有游玩记录" HorizontalAlignment="Center" VerticalAlignment="Center"
-                     IsVisible="{Binding HasNoSessions}" />
+                      <Border Margin="7,0,0,0"
+                              BorderBrush="#CFC5B3"
+                              BorderThickness="1,0,0,0"
+                              Padding="16,2,0,10"
+                              IsVisible="{Binding IsExpanded}">
+                        <ItemsControl ItemsSource="{Binding Events}" HorizontalAlignment="Stretch">
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:PlayEventRow">
+                              <Grid ColumnDefinitions="Auto,*,Auto" Height="29">
+                                <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                                  <Border Classes="event-bullet"
+                                          Classes.start="{Binding IsStart}"
+                                          Classes.pause="{Binding IsPause}"
+                                          Classes.resume="{Binding IsResume}"
+                                          Classes.end="{Binding IsEnd}"
+                                          Width="5" Height="5" CornerRadius="1" />
+                                  <TextBlock Classes="event-time" Text="{Binding LocalTime}" VerticalAlignment="Center" />
+                                  <TextBlock Classes="event-action"
+                                             Classes.start="{Binding IsStart}"
+                                             Classes.pause="{Binding IsPause}"
+                                             Classes.resume="{Binding IsResume}"
+                                             Classes.end="{Binding IsEnd}"
+                                             Text="{Binding Action}"
+                                             Width="28"
+                                             VerticalAlignment="Center" />
+                                </StackPanel>
+                                <Button Grid.Column="2"
+                                        Classes="paper tiny"
+                                        Content="修改"
+                                        Tag="{Binding}"
+                                        VerticalAlignment="Center"
+                                        Click="EditEvent_Click" />
+                              </Grid>
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                      </Border>
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </ScrollViewer>
+
+            <TextBlock Classes="empty-text"
+                       Text="还没有游玩记录"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       IsVisible="{Binding HasNoSessions}" />
+          </Grid>
         </Grid>
       </Grid>
     </Grid>

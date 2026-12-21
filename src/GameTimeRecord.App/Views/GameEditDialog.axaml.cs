@@ -15,6 +15,7 @@ public partial class GameEditDialog : Window
     {
         InitializeComponent();
         Title = game is null ? "新建游戏" : "编辑游戏";
+        TitleBar.Caption = Title;
         if (game is not null)
         {
             NameBox.Text = game.Name;

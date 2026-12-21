@@ -11,6 +11,7 @@
         ShowInTaskbar="False"
         Background="#F3EEE4"
         WindowDecorations="BorderOnly"
+        ExtendClientAreaToDecorationsHint="True"
         FontFamily="Microsoft YaHei UI"
         WindowStartupLocation="CenterOwner">
   <Grid RowDefinitions="36,Auto">

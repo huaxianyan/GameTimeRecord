@@ -67,3 +67,18 @@
   - 发布脚本补上 Debug 验证包路径与保留 pdb：产出 `artifacts/win-x64-debug/GameTimeRecord.exe` 与 `artifacts/GameTimeRecord-win-x64-debug.zip`。
 - 未完成：未在真实桌面上人工操作自绘标题栏（拖动、最小化、最大化）与复制按钮；未创建 `v0.3.0` 标签或 GitHub Release。
 - 下一步：人工走一遍新界面的标题栏、复制按钮和修改事件时间，确认后推 `v0.3.0` 标签发布。
+
+## STATUS-004：修正截图暴露的界面问题
+
+- 日期：2026-12-22。
+- 背景：用户在看板采纳 D 版落地后的真实窗口截图中指出顶部白边、统计数字被裁切、右侧滚动条压字及按钮状态层级问题。
+- 改动：
+  - 四个窗口增加 `ExtendClientAreaToDecorationsHint="True"`，配合 `WindowDecorations="BorderOnly"` 去掉顶部 8px 白边。
+  - 统计带去掉 58/42px 大数字，累计时长与游玩次数统一为 20px、行高 26px，避免 Georgia 下伸字形被裁切。
+  - 游玩记录列表右侧预留 12px 滚动条槽；主操作按钮按 `CanStart`/`IsPlaying`/`IsPaused` 动态切换 `primary`，禁用态不再保留实心主色。
+- 验证：
+  - `dotnet build -c Debug`、`dotnet build -c Release`：0 警告 0 错误；Debug/Release `dotnet test` 各 8 项通过。
+  - `dotnet format --verify-no-changes --no-restore`：通过。
+  - 用临时目录启动真实窗口并经 `PrintWindow` 后台抓图核对：顶部白边消失，统计数字完整显示，滚动条位于内容右边界外侧且摘要文字完整；未操作真实数据库，未发送键鼠输入。
+  - Debug 包：`artifacts/win-x64-debug/GameTimeRecord.exe` SHA-256 `93efb8c181b9ec138eaef51894eae60c6c6bee034728b8c9f4d622e04d9d831b`；`artifacts/GameTimeRecord-win-x64-debug.zip` SHA-256 `1317216161c19967c258d0d3ef1e3877b1b78256469a30fbf11b78cae90aba21`。
+- 下一步：请用户在真实窗口确认标题栏、统计区、滚动条与按钮状态；确认后推 `v0.3.0` 标签发布。

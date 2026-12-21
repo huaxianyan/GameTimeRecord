@@ -11,6 +11,7 @@
         MinWidth="1120" MinHeight="680"
         Background="#F3EEE4"
         WindowDecorations="BorderOnly"
+        ExtendClientAreaToDecorationsHint="True"
         FontFamily="Microsoft YaHei UI"
         WindowStartupLocation="CenterScreen">
 
@@ -97,25 +98,25 @@
       <Setter Property="LetterSpacing" Value="0.8" />
     </Style>
     <Style Selector="TextBlock.stat-total">
-      <Setter Property="FontSize" Value="58" />
+      <Setter Property="FontSize" Value="20" />
       <Setter Property="FontWeight" Value="SemiBold" />
       <Setter Property="Foreground" Value="#241F18" />
       <Setter Property="FontFamily" Value="Georgia, STSong, serif" />
-      <Setter Property="LineHeight" Value="56" />
-      <Setter Property="VerticalAlignment" Value="Bottom" />
+      <Setter Property="LineHeight" Value="26" />
+      <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
     <Style Selector="TextBlock.stat-count">
-      <Setter Property="FontSize" Value="42" />
+      <Setter Property="FontSize" Value="20" />
       <Setter Property="FontWeight" Value="SemiBold" />
       <Setter Property="Foreground" Value="#241F18" />
       <Setter Property="FontFamily" Value="Georgia, STSong, serif" />
-      <Setter Property="LineHeight" Value="42" />
-      <Setter Property="VerticalAlignment" Value="Bottom" />
+      <Setter Property="LineHeight" Value="26" />
+      <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
     <Style Selector="TextBlock.stat-unit">
       <Setter Property="FontSize" Value="12" />
       <Setter Property="Foreground" Value="#6F6558" />
-      <Setter Property="VerticalAlignment" Value="Bottom" />
+      <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
     <Style Selector="TextBlock.stat-sub">
       <Setter Property="FontSize" Value="11" />
@@ -399,15 +400,18 @@
         </Grid>
 
         <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
-          <Button Classes="paper outline"
+          <Button Classes="paper"
+                  Classes.primary="{Binding CanStart}"
                   Content="开始游戏"
                   IsEnabled="{Binding CanStart}"
                   Click="Start_Click" />
-          <Button Classes="paper primary"
+          <Button Classes="paper"
+                  Classes.primary="{Binding IsPlaying}"
                   Content="暂停"
                   IsEnabled="{Binding IsPlaying}"
                   Click="Pause_Click" />
-          <Button Classes="paper outline"
+          <Button Classes="paper"
+                  Classes.primary="{Binding IsPaused}"
                   Content="恢复"
                   IsEnabled="{Binding IsPaused}"
                   Click="Resume_Click" />
@@ -430,7 +434,7 @@
                 </Grid>
                 <StackPanel Orientation="Horizontal" Spacing="5">
                   <TextBlock Classes="stat-total" Text="{Binding TotalSeconds}" />
-                  <TextBlock Classes="stat-unit" Text="秒" Margin="0,0,0,6" />
+                  <TextBlock Classes="stat-unit" Text="秒" Margin="0,2,0,0" />
                 </StackPanel>
                 <TextBlock Classes="stat-sub" Text="{Binding TotalDurationText}" />
               </StackPanel>
@@ -444,7 +448,7 @@
                 </Grid>
                 <StackPanel Orientation="Horizontal" Spacing="4">
                   <TextBlock Classes="stat-count" Text="{Binding PlayCount}" />
-                  <TextBlock Classes="stat-unit" Text="次" Margin="0,0,0,2" />
+                  <TextBlock Classes="stat-unit" Text="次" Margin="0,2,0,0" />
                 </StackPanel>
                 <TextBlock Classes="stat-sub" Text="{Binding PlayCountSummary}" />
               </StackPanel>
@@ -499,8 +503,8 @@
           </Grid>
 
           <Grid Grid.Row="1">
-            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-              <ItemsControl ItemsSource="{Binding PlaySessionGroups}" HorizontalAlignment="Stretch">
+            <ScrollViewer Margin="0,0,-12,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+              <ItemsControl ItemsSource="{Binding PlaySessionGroups}" Margin="0,0,12,0" HorizontalAlignment="Stretch">
                 <ItemsControl.ItemTemplate>
                   <DataTemplate x:DataType="vm:PlaySessionGroupViewModel">
                     <StackPanel HorizontalAlignment="Stretch">

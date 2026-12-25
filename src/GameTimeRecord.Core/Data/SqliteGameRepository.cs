@@ -56,9 +56,18 @@ public sealed class SqliteGameRepository(string databasePath)
         await using var connection = await OpenConnectionAsync();
         var command = connection.CreateCommand();
         command.CommandText = """
-            SELECT id, name, alias, platform, notes, created_at_utc_seconds
-            FROM games
-            ORDER BY name COLLATE NOCASE, id;
+            SELECT g.id, g.name, g.alias, g.platform, g.notes, g.created_at_utc_seconds
+            FROM games g
+            LEFT JOIN (
+                SELECT s.game_id, MAX(e.timestamp_utc_seconds) AS last_activity_utc_seconds
+                FROM play_sessions s
+                INNER JOIN play_events e ON e.session_id = s.id
+                GROUP BY s.game_id
+            ) activity ON activity.game_id = g.id
+            ORDER BY activity.last_activity_utc_seconds IS NULL,
+                     activity.last_activity_utc_seconds DESC,
+                     g.name COLLATE NOCASE,
+                     g.id;
             """;
 
         await using var reader = await command.ExecuteReaderAsync();

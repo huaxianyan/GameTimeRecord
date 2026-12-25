@@ -52,4 +52,47 @@ public sealed class GameRecordingTests
             File.Delete(databasePath);
         }
     }
+
+    [Fact]
+    public async Task GetGamesOrdersByLastActivityAndPutsUnplayedGamesLast()
+    {
+        var databasePath = Path.Combine(
+            Path.GetTempPath(),
+            $"game-time-record-{Guid.NewGuid():N}.db");
+
+        try
+        {
+            var repository = new SqliteGameRepository(databasePath);
+            await repository.InitializeAsync();
+            var alphaId = await repository.AddGameAsync("Alpha", "", "", "", 1);
+            var betaId = await repository.AddGameAsync("Beta", "", "", "", 2);
+            var gammaId = await repository.AddGameAsync("Gamma", "", "", "", 3);
+
+            await repository.StartSessionAsync(alphaId, 100);
+            await repository.AddEventAsync(alphaId, PlayEventType.End, 200);
+            await repository.StartSessionAsync(betaId, 300);
+            await repository.AddEventAsync(betaId, PlayEventType.End, 400);
+
+            var games = await repository.GetGamesAsync();
+            Assert.Equal(
+                new[] { "Beta", "Alpha", "Gamma" },
+                games.Select(game => game.Name));
+
+            await repository.StartSessionAsync(gammaId, 500);
+            games = await repository.GetGamesAsync();
+            Assert.Equal(
+                new[] { "Gamma", "Beta", "Alpha" },
+                games.Select(game => game.Name));
+
+            await repository.AddEventAsync(gammaId, PlayEventType.Pause, 600);
+            games = await repository.GetGamesAsync();
+            Assert.Equal(
+                new[] { "Gamma", "Beta", "Alpha" },
+                games.Select(game => game.Name));
+        }
+        finally
+        {
+            File.Delete(databasePath);
+        }
+    }
 }

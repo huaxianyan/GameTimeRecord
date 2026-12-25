@@ -285,7 +285,7 @@ public sealed class MainViewModel(SqliteGameRepository repository) : ObservableO
     {
         var game = RequireSelectedGame();
         await repository.StartSessionAsync(game.Id, UtcNowSeconds());
-        await ReloadSelectedGameAsync();
+        await ReloadGamesAsync(game.Id);
     }
 
     public async Task PauseAsync()
@@ -321,7 +321,7 @@ public sealed class MainViewModel(SqliteGameRepository repository) : ObservableO
             DateTime.SpecifyKind(localTime, DateTimeKind.Unspecified),
             localOffset).ToUnixTimeSeconds();
         await repository.UpdateEventTimestampAsync(game.Id, row.EventId, timestamp);
-        await ReloadSelectedGameAsync();
+        await ReloadGamesAsync(game.Id);
     }
 
     public void RefreshLiveStatistics()
@@ -354,7 +354,7 @@ public sealed class MainViewModel(SqliteGameRepository repository) : ObservableO
     {
         var game = RequireSelectedGame();
         await repository.AddEventAsync(game.Id, eventType, UtcNowSeconds());
-        await ReloadSelectedGameAsync();
+        await ReloadGamesAsync(game.Id);
     }
 
     private async Task ReloadSelectedGameAsync()

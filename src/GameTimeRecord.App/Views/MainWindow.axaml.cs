@@ -126,7 +126,6 @@ public partial class MainWindow : Window
         {
             var gameId = await _viewModel.AddGameAsync(dialog.GameName, dialog.GameAlias, dialog.GamePlatform, dialog.GameNotes);
             await _viewModel.ReloadGamesAsync(gameId);
-            SyncSelection();
         });
     }
 
@@ -146,7 +145,6 @@ public partial class MainWindow : Window
         await RunAsync(async () =>
         {
             await _viewModel.UpdateSelectedGameAsync(dialog.GameName, dialog.GameAlias, dialog.GamePlatform, dialog.GameNotes);
-            SyncSelection();
         });
     }
 
@@ -171,7 +169,6 @@ public partial class MainWindow : Window
         await RunAsync(async () =>
         {
             await _viewModel.DeleteSelectedGameAsync();
-            SyncSelection();
         });
     }
 
@@ -298,6 +295,7 @@ public partial class MainWindow : Window
         try
         {
             await action();
+            SyncSelection();
         }
         catch (Exception exception)
         {

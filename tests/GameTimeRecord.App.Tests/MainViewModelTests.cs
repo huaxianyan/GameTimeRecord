@@ -188,6 +188,26 @@ public sealed class MainViewModelTests
         Assert.Equal("2026-12-21 22:24:25 · 有效时长 1 小时 23 分 47 秒", group.Summary);
     }
 
+    [Fact]
+    public async Task StartingGameMovesItToTopOfGameList()
+    {
+        await WithScratchViewModelAsync(async viewModel =>
+        {
+            var alphaId = await viewModel.AddGameAsync("Alpha", "", "", "");
+            await viewModel.ReloadGamesAsync(alphaId);
+            var zetaId = await viewModel.AddGameAsync("Zeta", "", "", "");
+            await viewModel.ReloadGamesAsync(zetaId);
+
+            Assert.Equal(new[] { "Alpha", "Zeta" }, viewModel.Games.Select(item => item.Name));
+
+            await viewModel.StartAsync();
+
+            Assert.Equal(new[] { "Zeta", "Alpha" }, viewModel.Games.Select(item => item.Name));
+            Assert.Equal("01", viewModel.Games[0].IndexText);
+            Assert.Equal(zetaId, viewModel.SelectedGame?.Id);
+        });
+    }
+
     private static async Task WithScratchViewModelAsync(Func<MainViewModel, Task> test)
     {
         var databasePath = Path.Combine(

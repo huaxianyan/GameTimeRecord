@@ -82,3 +82,15 @@
   - 用临时目录启动真实窗口并经 `PrintWindow` 后台抓图核对：顶部白边消失，统计数字完整显示，滚动条位于内容右边界外侧且摘要文字完整；未操作真实数据库，未发送键鼠输入。
   - Debug 包：`artifacts/win-x64-debug/GameTimeRecord.exe` SHA-256 `93efb8c181b9ec138eaef51894eae60c6c6bee034728b8c9f4d622e04d9d831b`；`artifacts/GameTimeRecord-win-x64-debug.zip` SHA-256 `1317216161c19967c258d0d3ef1e3877b1b78256469a30fbf11b78cae90aba21`。
 - 下一步：请用户在真实窗口确认标题栏、统计区、滚动条与按钮状态；确认后推 `v0.3.0` 标签发布。
+
+## STATUS-005：游戏列表按最后游玩时间排序
+
+- 日期：2026-12-25。
+- 改动：
+  - `SqliteGameRepository.GetGamesAsync` 按每个游戏最近一次游玩事件时间倒序返回，未游玩过的游戏排最后，同时间按名称和 ID 稳定排序；正在游玩或暂停中的当前会话参与排序。
+  - `MainViewModel` 在开始、暂停、恢复、结束和修改事件时间后重载游戏列表，保持当前选中项；主窗口操作完成后同步列表选中项并滚动到可见位置。
+- 验证：
+  - Core 与 App 各新增 1 项排序测试：固定时间戳验证最近游玩、未结束会话与未游玩游戏顺序；ViewModel 测试验证开始游戏后移到列表首位。
+  - `dotnet build -c Debug/Release`：0 警告 0 错误；Debug/Release `dotnet test` 各 10 项通过；`dotnet format --verify-no-changes --no-restore` 通过。
+  - 只读查询本机数据库核对：当前顺序为最近游玩的「恶魔城 绝望的和声」在最前，「战神 崛起」最后；未改动真实数据库。
+  - Debug 包：`artifacts/win-x64-debug/GameTimeRecord.exe` SHA-256 `7da0002ef3dfb74bdd0419527eb3cabbdae5433b88b0371b44cd9c0645cc95ac`；`artifacts/GameTimeRecord-win-x64-debug.zip` SHA-256 `369a7c207cf3f1ac7dda0972c66cc62fa8a4956361f9bd0caef0a500614cb043`。
